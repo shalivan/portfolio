@@ -1,26 +1,34 @@
+import CoverDetails from "./coverDetails"
 import React from "react"
 import { Link } from "gatsby"
-//                          ${props.count % 3    className={`post-card ${props.count % 4 === 0 && `post-card-large-cam`} ${
-//    className={`post-card ${props.count % 4 === 0 ? `post-card-large` : `` } ${
-  export default props => (
-    <article
-      className={`post-card ${`post-card-large-typo`} ${
-        props.postClass
-      } ${props.node.frontmatter.thumbnail ? `with-image` : `no-image`}`}
-      style={
-        props.node.frontmatter.thumbnail && {
-          backgroundImage: `url(${
-            props.node.frontmatter.thumbnail.childImageSharp.fluid.src
-          })`,
-        }
-      }
-    >
-      <Link to={props.node.fields.slug.split('/').slice(2, -1).join('/') === '' ? '/' : `/${props.node.fields.slug.split('/').slice(2, -1).join('/')}`} className="post-card-link">
-        <div className="post-card-content">
-          <h2 className="post-card-title">
-            {props.node.frontmatter.title }
-          </h2>
-        </div>
+
+export default function PostCardTypo({ node }) {
+  const { title, thumbnail, card } = node.frontmatter
+  const src = thumbnail?.publicURL
+  const path = `/${node.fields.slug.split("/").slice(2, -1).join("/")}`
+
+  return (
+    <article className={`post-card post-card-large-typo post ${src ? "with-image" : "no-image"}`}>
+      <Link state={{ fromGallery: true }} to={path} className="post-card-link">
+        {src ? (
+          <img
+            className="typo-logo"
+            src={src}
+            loading="lazy"
+            decoding="async"
+            alt={title}
+          />
+        ) : (
+          <div className="post-card-content">
+            <h2 className="post-card-title">{title}</h2>
+          </div>
+        )}
+        {src && card && (
+          <div className="post-card-content">
+            <CoverDetails card={card} />
+          </div>
+        )}
       </Link>
     </article>
   )
+}

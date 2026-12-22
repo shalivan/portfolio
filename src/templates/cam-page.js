@@ -14,7 +14,7 @@ const WorkPage = ({ data }) => {
 
   return (
     <Layout title={siteTitle} social={social}>
-      <Seo keywords={[`Gatsby Theme`, `Free Gatsby Template`, `Clay Gatsby Theme`]}
+      <Seo
         title={data.markdownRemark.frontmatter.title}
         description={data.markdownRemark.frontmatter.description || ''}
         image={data.markdownRemark.frontmatter.thumbnail.childImageSharp.fluid.src}
@@ -31,12 +31,12 @@ const WorkPage = ({ data }) => {
 
 
 {/* Above cards */}
-<h2 id="blockquote"> <strong>Classic Photography</strong> </h2>
-<blockquote> Showcasing <strong>selected photography works</strong>. Carefully chosen to convey distinct narratives and evoke emotive responses.  </blockquote>
+<h2 id="blockquote" className="category-title">Classic Photography</h2>
+<blockquote> Showcasing <strong>selected photographs</strong>, carefully chosen to convey distinct narratives and evoke emotional responses.  </blockquote>
 <hr />
 
 
-      <div className="post-feed">
+      <div className="post-feed gallery-feed gallery-feed-photo">
         {posts.map(({ node }) => {
           postCounter++
           return (

@@ -1,5 +1,10 @@
 ---
 templateKey: bio-sub-page
+card:
+  category: COMMUNITY
+  role: Art Studio
+  studio: STAR JEROZOLIMA
+  year: "2016"
 thumbnail: /img/cam/studio/DSC_0382.png
 thumbnails:
   - image: /img/cam/studio/DSC_0297.png

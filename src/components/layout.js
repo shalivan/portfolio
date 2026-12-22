@@ -1,10 +1,58 @@
 import React from "react"
 import { Link } from "gatsby"
+import ArticleNavigation from "./articleReturn"
+import ArticleViewer from "./articleViewer"
+import MenuDot from "./menuDot"
 import { useLocation } from '@reach/router';
+import { profiles } from "../../siteConfig"
+import "../utils/normalize.css"
+import "../utils/css/screen.css"
+
+function ThemeToggle() {
+  const [dark, setDark] = React.useState(true)
+
+  React.useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark-mode"))
+  }, [])
+
+  function toggleTheme() {
+    const enabled = document.documentElement.classList.toggle("dark-mode")
+    setDark(enabled)
+    try {
+      localStorage.setItem("portfolio-theme", enabled ? "dark" : "light")
+    } catch {
+      // The switch still works when browser storage is disabled.
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={toggleTheme}
+      aria-label="Dark mode"
+      aria-pressed={dark}
+      title={dark ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {dark ? (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+          </>
+        ) : (
+          <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+        )}
+      </svg>
+    </button>
+  )
+}
 
 const Layout = props => {
   const data = useLocation()
-  const { title, children, social } = props
+  const article = data.pathname.match(/\/(games|cam|dev|pro|typo|bio)\/[^/]+\/?$/)
+  const { title, children } = props
   // const path = props&&props.location&&props.location
 
  // >?Addcategory
@@ -19,34 +67,52 @@ const Layout = props => {
                // </li>
 
   const [toggleNav, setToggleNav] = React.useState(false)
+  const menuButton = React.useRef(null)
+
+  React.useEffect(() => {
+    if (!toggleNav) return
+    function dismiss(event) {
+      if (event.key === "Escape") {
+        setToggleNav(false)
+        menuButton.current.focus()
+      }
+    }
+    const desktop = window.matchMedia("(min-width: 851px)")
+    const close = () => setToggleNav(false)
+    window.addEventListener("keydown", dismiss)
+    desktop.addEventListener("change", close)
+    return () => {
+      window.removeEventListener("keydown", dismiss)
+      desktop.removeEventListener("change", close)
+    }
+  }, [toggleNav])
+
   return (
     <div className={`site-wrapper ${toggleNav ? `site-head-open` : ``}`}>
       <header className="site-head">
         <div className="site-head-container">
-          <a
-            className="nav-burger"
-            href={`#`}
-            onClick={() => setToggleNav(!toggleNav)}
+          <button
+            ref={menuButton}
+            type="button"
+            className="menu-toggle nav-dot"
+            aria-label={toggleNav ? "Close menu" : "Open menu"}
+            aria-expanded={toggleNav}
+            aria-controls="navigation profile-navigation"
+            onClick={() => setToggleNav(open => !open)}
           >
-            <div
-              className="hamburger hamburger--collapse"
-              aria-label="Menu"
-              role="button"
-              aria-controls="navigation"
-            >
-              <div className="hamburger-box">
-                <div className="hamburger-inner" />
-              </div>
-            </div>
-          </a>
-          <nav id="swup" className="site-head-left">
+            <MenuDot kind="menu" />
+          </button>
+          <nav id="navigation" className="site-head-left">
             <ul className="nav" role="menu">
             <li className={`nav-home  ${data.pathname === '/' ? 'nav-current' : ""} `} role="menuitem">
-                <Link to={`/`}>◯</Link>
+                <Link to="/" className="home-mark nav-dot" aria-label="Home" onClick={() => setToggleNav(false)}>
+                  <MenuDot kind="home" />
+                  <span>home</span>
+                </Link>
               </li>
               
               <li className={`nav-home  ${data.pathname.includes('/dev') ? 'nav-current' : ""} `} role="menuitem">
-                <Link to={`/dev`}>real-time</Link>
+                <Link to={`/dev`}>games</Link>
               </li>
 
 
@@ -62,12 +128,6 @@ const Layout = props => {
               <li className={`nav-home  ${data.pathname.includes('/typo') ? 'nav-current' : ""} `} role="menuitem">
                 <Link to={`/typo`}>typo</Link>
               </li>
-
-
-              <li className={`nav-home  ${data.pathname.includes('/bio') ? 'nav-current' : ""} `} role="menuitem">
-                <Link to={`/bio`}>bio</Link>
-              </li>
-
             </ul>
           </nav>
           <div className="site-head-center">
@@ -76,35 +136,16 @@ const Layout = props => {
             </Link>
           </div>
           <div className="site-head-right">
-            <div className="social-links">
-              <Link
-                to={`https://x.com/${social.facebook}`}
-                title="X"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Artstation
-              </Link>
-              <Link
-                to={`https://www.linkedin.com/in/${social.twitter}`}
-                title="LinkedIn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                X
-              </Link>
-
-              
-              <Link
-                to={`https://artstation.com/adambryla`}
-                title="Artstation"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-              </Link>
-
-              
+            <div id="profile-navigation" className="social-links">
+              <Link to="/bio" activeClassName="bio-active" partiallyActive onClick={() => setToggleNav(false)}>bio</Link>
+              <span className="nav-divider" aria-hidden="true" />
+              {Object.entries(profiles).map(([name, url]) => (
+                <a key={name} href={url} target="_blank" rel="noopener noreferrer">
+                  {name}
+                </a>
+              ))}
+              <span className="nav-divider" aria-hidden="true" />
+              <ThemeToggle />
             </div>
           </div>
         </div>
@@ -114,18 +155,12 @@ const Layout = props => {
           {children}
         </div>
       </main>
-      <footer className="site-foot">
-        &copy; {new Date().getFullYear()} <Link to={`/`}>{title}</Link> &mdash;
-        Built with {""}
-        <a
-          href="https://gatsbyjs.org/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-        Gatsby
-        </a>
-         
-      </footer>
+      {props.home && !toggleNav && <ArticleNavigation topOnly />}
+      {article && !toggleNav && (
+        <ArticleViewer key={data.pathname}>
+          <ArticleNavigation category={article[1]} pathname={data.pathname} fromGallery={data.state?.fromGallery} />
+        </ArticleViewer>
+      )}
     </div>
   )
 }

@@ -1,9 +1,9 @@
 ---
 templateKey: index-page
-title: Clay Gatsby Theme 
+title: Art Direction & World Building
 image: /img/cam/PS01.png
-description: pages A stunning Gatsby theme designed for captivating image-centric websites, perfect for photographers, portfolios, and blogs.
-thumbnail: /img/cam/PS01.png
+description: Explore the portfolio of Adam Bryła, art director and game artist. Selected work includes Witchfire, The Vanishing of Ethan Carter, photography and typography.
+thumbnail: /img/dev/WF02.jpg
 heading: Main Heading
 subheading: Sub HEading
 featuredimage: /img/cam/PS01.png

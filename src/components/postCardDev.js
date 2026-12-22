@@ -9,13 +9,13 @@ import { Link } from "gatsby"
       } ${props.node.frontmatter.thumbnail ? `with-image` : `no-image`}`}
       style={
         props.node.frontmatter.thumbnail && {
-          backgroundImage: `url(${
+          "--card-image": `url(${
             props.node.frontmatter.thumbnail.childImageSharp.fluid.src
           })`,
         }
       }
     >
-      <Link to={props.node.fields.slug.split('/').slice(2, -1).join('/') === '' ? '/' : `/${props.node.fields.slug.split('/').slice(2, -1).join('/')}`} className="post-card-link">
+      <Link state={{ fromGallery: true }} to={props.node.fields.slug.split('/').slice(2, -1).join('/') === '' ? '/' : `/${props.node.fields.slug.split('/').slice(2, -1).join('/')}`} className="post-card-link">
         <div className="post-card-content">
           <h2 className="post-card-title">
             {props.node.frontmatter.title }

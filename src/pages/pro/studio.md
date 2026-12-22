@@ -6,8 +6,6 @@ title: STUDIO
 description: "SORT"
 ---
 
-templateKey: pro-sub-page
-
 ![](/img/cam/studio/DSC_0382.png)
 
 ![](/img/cam/studio/DSC_0297.png)

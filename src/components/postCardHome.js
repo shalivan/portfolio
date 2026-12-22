@@ -1,31 +1,41 @@
+import CoverDetails from "./coverDetails"
 import React from "react"
-import { Link } from "gatsby"
-//    ZAMIAN !!!  ${props.count % 3 (2 w 1 lini) 
+import { Link, withPrefix } from "gatsby"
 
-export default props => (
-  <article
- //  className={`${props.count === 1 ? "post-card-biosq" : props.count === 2 || props.count === 3 ? "post-card-dev" : props.count === 3 ? "post-card-cam" : "post-card-cover"} ${
-  // className={`post-card ${props.count % 3 === 0 && `post-card-cover`} ${
+export default function PostCardHome({ node }) {
+  const { title, thumbnail, coverLogo, logoWidth, card } = node.frontmatter
+  const path = `/${node.fields.slug.split("/").slice(2, -1).join("/")}`
+  const image = path === "/typo"
+    ? withPrefix("/img/typo/typo_covver.png")
+    : thumbnail?.childImageSharp?.fluid?.src
+  const variant = path.startsWith("/games/")
+    ? "post-card-cover"
+    : ["/pro", "/typo", "/bio"].includes(path)
+      ? "post-card-square"
+      : "post-card-wide"
 
-  className={`post-card ${props.count < 3 || props.count  % 7 === 0 || props.count  % 8 === 0  ? 'post-card-twosquares-min' : 'post-card-cover' } ${
- 
-    props.postClass
-
-    } ${props.node.frontmatter.thumbnail ? `with-image` : `no-image`}`}
-    style={
-      props.node.frontmatter.thumbnail && {
-        backgroundImage: `url(${
-          props.node.frontmatter.thumbnail.childImageSharp.fluid.src
-        })`,
-      }
-    }
-  >
-    <Link to={props.node.fields.slug.split('/').slice(2, -1).join('/') === '' ? '/' : `/${props.node.fields.slug.split('/').slice(2, -1).join('/')}`} className="post-card-link">
-      <div className="post-card-content">
-        <h2 className="post-card-title">
-          {props.node.frontmatter.title }
-        </h2>
-      </div>
-    </Link>
-  </article>
-)
+  return (
+    <article
+      className={`post-card post ${variant} ${image ? "with-image" : "no-image"}`}
+      style={image && {
+        "--card-image": `url(${image})`,
+      }}
+    >
+      <Link state={{ fromGallery: true }} to={path} className="post-card-link">
+        <div className="post-card-content">
+          <CoverDetails card={card} />
+          {coverLogo ? (
+            <img
+              className="game-cover-logo"
+              src={coverLogo.publicURL}
+              alt={title}
+              style={{ width: (logoWidth || 60) + "%" }}
+            />
+          ) : (
+            <h2 className="post-card-title">{title}</h2>
+          )}
+        </div>
+      </Link>
+    </article>
+  )
+}

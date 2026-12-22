@@ -4,17 +4,18 @@ import { graphql } from "gatsby";
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import PostCardPro from "../components/postCardPro"
+import { galleryOrder } from "../utils/galleryOrder"
 
 // eslint-disable-next-line
 const WorkPage = ({ data }) => {
   const siteTitle = data.site.siteMetadata.title
   const social = data.site.siteMetadata.social
-  const posts = data.allMarkdownRemark.edges
+  const posts = galleryOrder(data.allMarkdownRemark.edges)
   let postCounter = 0
 
   return (
     <Layout title={siteTitle} social={social}>
-      <Seo keywords={[`Gatsby Theme`, `Free Gatsby Template`, `Clay Gatsby Theme`]}
+      <Seo
         title={data.markdownRemark.frontmatter.title}
         description={data.markdownRemark.frontmatter.description || ''}
         image={data.markdownRemark.frontmatter.thumbnail.childImageSharp.fluid.src}
@@ -32,13 +33,13 @@ const WorkPage = ({ data }) => {
 
 
 {/* Above cards */}
-<h2 id="blockquote"> <strong>Digital Graphics</strong> </h2>
-<blockquote> Highlighting a collection of personal <strong>computer graphic</strong> projects, featuring real-time shaders, procedural assets, renders, and tech art bites. These projects primarily stem from a fascination with algorithms and a desire to explore the realms of math and visualizations. </blockquote>
+<h2 id="blockquote" className="category-title">Digital Graphics</h2>
+<blockquote> Highlighting a collection of personal <strong>computer graphics</strong> projects, featuring real-time shaders, procedural assets, renders, and tech art bites. These projects primarily stem from a fascination with algorithms and a desire to explore the realms of math and visualization. </blockquote>
 <hr />
 
 
 
-      <div className="post-feed">
+      <div className="post-feed gallery-feed">
         {posts.map(({ node }) => {
           postCounter++
           return (
@@ -92,6 +93,7 @@ query IndexPage {
           slug
         }
         frontmatter {
+          galleryPosition
           date(formatString: "DD:MM:YYYY hh:mm a")
           title
           description

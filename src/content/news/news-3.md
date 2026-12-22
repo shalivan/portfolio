@@ -3,7 +3,7 @@ templateKey: blog-post
 thumbnail: /img/cam/PS01.png
 date: 2022-02-04T10:06:48.715Z
 title: News 3
-description: "Generate Lorem Ipsum placeholder text. Select the number of characters, words, sentences or paragraphs, and hit generate!"
+description: Project news from Adam Bryła.
 ---
 
 

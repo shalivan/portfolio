@@ -1,6 +1,12 @@
 ---
 templateKey: typo-sub-page
-thumbnail: /img/typo/MOTH.png
+galleryPosition: 8
+card:
+  category: BRAND
+  role: PERSONAL
+  studio: MOTH
+  year: "2022"
+thumbnail: /img/typo/moth.svg
 date: 2024-03-16T04:59:59.653Z
 title: MOTH
 description: "Moth"

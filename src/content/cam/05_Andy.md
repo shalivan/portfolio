@@ -9,5 +9,5 @@ thumbnails:
 
 date: 2023-02-17T04:59:59.653Z
 title: ANDY 
-description: "The Andes, running along South America's western side, is among the world's longest mountain ranges. Its varied terrain encompasses glaciers, volcanoes, grassland, desert, lakes and forest. The mountains shelter pre-Columbian archaeological sites and wildlife including chinchillas and condors. From Venezuela in the north, the range passes through Colombia, Ecuador, Peru, Bolivia, Argentina and Chile."
+description: "The Andes, running along South America's western side, are among the world's longest mountain ranges. Their varied terrain encompasses glaciers, volcanoes, grassland, desert, lakes and forest. The mountains shelter pre-Columbian archaeological sites and wildlife including chinchillas and condors. From Venezuela in the north, the range passes through Colombia, Ecuador, Peru, Bolivia, Argentina and Chile."
 ---

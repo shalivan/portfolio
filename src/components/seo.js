@@ -8,9 +8,9 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
-import { useStaticQuery, graphql } from "gatsby";
+import { useStaticQuery, graphql, withPrefix } from "gatsby";
 
-function SEO({ description, lang, meta, keywords, title, image }) {
+function SEO({ description, lang, meta, title, image }) {
   const { site } = useStaticQuery(
     graphql`
       query {
@@ -18,7 +18,9 @@ function SEO({ description, lang, meta, keywords, title, image }) {
           siteMetadata {
             title
             description
-            author
+            social {
+              twitter
+            }
             image
             siteUrl
           }
@@ -26,16 +28,19 @@ function SEO({ description, lang, meta, keywords, title, image }) {
       }
     `
   );
-  const metaDescription = description || site.siteMetadata.description;
-  const img = image || site.siteMetadata.image;
+  const { siteMetadata } = site;
+  const pageTitle = title?.trim()
+    ? `${title.trim()} | ${siteMetadata.title}`
+    : siteMetadata.title;
+  const metaDescription = description?.trim() || siteMetadata.description;
+  const img = new URL(image || withPrefix(siteMetadata.image), siteMetadata.siteUrl).href;
 
   return (
     <Helmet
       htmlAttributes={{
         lang,
       }}
-      title={title}
-      titleTemplate={`%s | ${site.siteMetadata.title}`}
+      title={pageTitle}
       meta={[
         {
           name: `description`,
@@ -43,11 +48,11 @@ function SEO({ description, lang, meta, keywords, title, image }) {
         },
         {
           property: `og:title`,
-          content: title,
+          content: pageTitle,
         },
         {
           property: `og:image`,
-          content: `${site.siteMetadata.siteUrl}${img}`,
+          content: img,
         },
         {
           property: `og:description`,
@@ -59,30 +64,25 @@ function SEO({ description, lang, meta, keywords, title, image }) {
         },
         {
           name: `twitter:card`,
-          content: `summary`,
+          content: `summary_large_image`,
+        },
+        {
+          name: `twitter:image`,
+          content: img,
         },
         {
           name: `twitter:creator`,
-          content: site.siteMetadata.author,
+          content: `@${siteMetadata.social.twitter}`,
         },
         {
           name: `twitter:title`,
-          content: title,
+          content: pageTitle,
         },
         {
           name: `twitter:description`,
           content: metaDescription,
         },
-      ]
-        .concat(
-          keywords.length > 0
-            ? {
-                name: `keywords`,
-                content: keywords.join(`, `),
-              }
-            : []
-        )
-        .concat(meta)}
+      ].concat(meta)}
     />
   );
 }
@@ -90,7 +90,6 @@ function SEO({ description, lang, meta, keywords, title, image }) {
 SEO.defaultProps = {
   lang: `en`,
   meta: [],
-  keywords: [],
   description: ``,
 };
 
@@ -98,8 +97,8 @@ SEO.propTypes = {
   description: PropTypes.string,
   lang: PropTypes.string,
   meta: PropTypes.arrayOf(PropTypes.object),
-  keywords: PropTypes.arrayOf(PropTypes.string),
-  title: PropTypes.string.isRequired,
+  title: PropTypes.string,
+  image: PropTypes.string,
 };
 
 export default SEO;

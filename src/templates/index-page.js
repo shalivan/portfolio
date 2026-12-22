@@ -4,35 +4,28 @@ import { graphql } from "gatsby";
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import PostCardHome from "../components/postCardHome"
+import Bio from "../components/bio"
 
 // eslint-disable-next-line
 const IndexPage = ({ data }) => {
     const siteTitle = data.site.siteMetadata.title
     const social = data.site.siteMetadata.social
     const posts = data.allMarkdownRemark.edges
-    let postCounter = 0
 
     return (
-        <Layout title={siteTitle} social={social}>
-            <Seo keywords={[`Gatsby Theme`, `Free Gatsby Template`, `Clay Gatsby Theme`]}
+        <Layout home title={siteTitle} social={social}>
+            <Seo
                 title={data.markdownRemark.frontmatter.title}
                 description={data.markdownRemark.frontmatter.description ||  ''}
                 image={data.markdownRemark.frontmatter.thumbnail.childImageSharp.fluid.src}
 
             />           
-            <div className="post-feed">
-                {posts.map(({ node }) => {
-                    postCounter++
-                    return (
-                        <PostCardHome
-                            key={node.fields.slug}
-                            count={postCounter}
-                            node={node}
-                            postClass={`post`}
-                        />
-                    )
-                })}
+            <div className="home-feed">
+                {posts.map(({ node }) => (
+                    <PostCardHome key={node.fields.slug} node={node} />
+                ))}
             </div>
+            <Bio />
         </Layout>
     )
 }
@@ -76,6 +69,17 @@ export const IndexPageQuery = graphql`
               date(formatString: "MMMM DD,YYYY")
               title
               description
+              coverLogo {
+                publicURL
+              }
+              logoWidth
+              card {
+                category
+                index
+                role
+                studio
+                year
+              }
               thumbnail {
                 childImageSharp {
                   fluid(maxWidth: 1360) {

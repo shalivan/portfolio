@@ -10,11 +10,10 @@ const WorkPage = ({ data }) => {
   const siteTitle = data.site.siteMetadata.title
   const social = data.site.siteMetadata.social
   const posts = data.allMarkdownRemark.edges
-  let postCounter = 0
 
   return (
     <Layout title={siteTitle} social={social}>
-      <Seo keywords={[`Gatsby Theme`, `Free Gatsby Template`, `Clay Gatsby Theme`]}
+      <Seo
         title={data.markdownRemark.frontmatter.title}
         description={data.markdownRemark.frontmatter.description || ''}
         image={data.markdownRemark.frontmatter.thumbnail.childImageSharp.fluid.src}
@@ -32,25 +31,15 @@ const WorkPage = ({ data }) => {
 
 {/* BODY OF PAGE */}
 {/* Above cards */}
-<h2 id="blockquote"> <strong>Typography</strong> </h2>
-<blockquote> Spotlighting of commercial and private projects centered around <strong>typography</strong> and brand <strong>identity</strong> design.  </blockquote>
+<h2 id="blockquote" className="category-title">Typography</h2>
+<blockquote> Spotlighting commercial and private projects centered around <strong>typography</strong> and brand <strong>identity</strong> design.  </blockquote>
 <hr />
 
-<div className="post-feed">
-        {posts.map(({ node }) => {
-          postCounter++
-          return (
-            <PostCardTypo
-              key={node.fields.slug}
-              count={postCounter}
-              node={node}
-              postClass={`post`}
-            />
-          )
-        })}
-</div>
-
-  {/* Below cards */}
+      <div className="post-feed">
+        {posts.map(({ node }) => (
+          <PostCardTypo key={node.fields.slug} node={node} />
+        ))}
+      </div>
 
     </Layout>
   )
@@ -85,7 +74,7 @@ query IndexPage {
   allMarkdownRemark(
     filter: {frontmatter: {templateKey: {eq: "typo-sub-page"}}}
     limit: 30
-    sort: {frontmatter: {date: DESC}}
+    sort: {frontmatter: {galleryPosition: ASC}}
   ) {
     edges {
       node {
@@ -93,15 +82,15 @@ query IndexPage {
           slug
         }
         frontmatter {
-          date(formatString: "DD:MM:YYYY hh:mm a")
           title
-          description
+          card {
+            category
+            role
+            studio
+            year
+          }
           thumbnail {
-            childImageSharp {
-              fluid(maxWidth: 1360) {
-                ...GatsbyImageSharpFluid
-              }
-            }
+            publicURL
           }
         }
       }

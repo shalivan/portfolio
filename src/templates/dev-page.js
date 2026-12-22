@@ -14,7 +14,7 @@ const WorkPage = ({ data }) => {
 
   return (
     <Layout title={siteTitle} social={social}>
-      <Seo keywords={[`Gatsby Theme`, `Free Gatsby Template`, `Clay Gatsby Theme`]}
+      <Seo
         title={data.markdownRemark.frontmatter.title}
         description={data.markdownRemark.frontmatter.description || ''}
         image={data.markdownRemark.frontmatter.thumbnail.childImageSharp.fluid.src}
@@ -31,12 +31,12 @@ const WorkPage = ({ data }) => {
 
 
 {/* Above cards */}
-<h2 id="blockquote"> <strong>Virtual Photography</strong> </h2>
-<blockquote>Featuring <strong>real-time shots captured directly from the engine</strong>. Showcasing environments available for personal exploration in titles such as Witchfire, The Vanishing of Ethan Carter, and Afterfall, over which I have had the opportunity to serve as the <strong>art director</strong> as well as <strong>artist</strong>, engaged in the fields of my expertise like: lore, world & level design, assets, meshing, shaders, lighting & composition.
+<h2 id="blockquote" className="category-title">Virtual Photography</h2>
+<blockquote>These <strong>real-time shots captured directly from the engine</strong> showcase environments you can explore in titles such as Witchfire, The Vanishing of Ethan Carter, and Afterfall. I had the opportunity to work on these games as both an <strong>art director</strong> and an <strong>artist</strong>. My work included lore, world & level design, assets, meshing, shaders, lighting & composition.
 </blockquote>
 <hr />
 
-      <div className="post-feed">
+      <div className="post-feed gallery-feed">
         {posts.map(({ node }) => {
           postCounter++
           return (

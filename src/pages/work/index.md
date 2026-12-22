@@ -1,9 +1,9 @@
 ---
 templateKey: work-page
-title: OLD
+title: Work
 date: 2023-03-02T10:17:05.133Z
 thumbnail: /img/cam/PS01.png
-description: Experience our creative journey on the Clay theme Work page. Explore our portfolio and witness the artistry behind our projects.
+description: Selected work by Adam Bryła in art direction, game development and visual design.
 featuredimage: /img/cam/PS01.png
 ---
 

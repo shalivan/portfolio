@@ -17,11 +17,10 @@ const GameAPage = (props) => {
 
     return (
         <Layout location={props.location} title={siteTitle } social={site.siteMetadata.social}>
-        <Seo keywords={[`Gatsby Theme`, `Free Gatsby Template`, `Clay Gatsby Theme`]}
+        <Seo
           title={post.frontmatter.title}
-          description={post.frontmatter.description || ''}
-          //image={post.frontmatter.thumbnail ? post.frontmatter.thumbnail.childImageSharp.gatsbyImageData.images.fallback.src : null}
-          //image={post.frontmatter.thumbnail.childImageSharp.gatsbyImageData.images.fallback.src} 
+          description={post.frontmatter.seoDescription || post.frontmatter.description}
+          image={post.frontmatter.thumbnail?.childImageSharp?.gatsbyImageData?.images.fallback.src}
         />        
 
 
@@ -69,10 +68,10 @@ const GameAPage = (props) => {
 
 {/*   #######################################  POST CONTENT */}
 
-<div className="post-content">
-<h6>
-"The Awakening" is an unpublished conceptual experience that blends the aesthetics of live concerts, theater, and dreams. In this first-person surreal journey, you navigate as a traveler through immersive audiovisual landscapes, where subconscious choices shape the environment and music around you, guiding you through a world of light and sound.
-</h6>
+<div className="post-content article-copy game-awakening">
+<p>
+"The Awakening" is an unpublished conceptual experience that blends the aesthetics of live concerts, theater, and dreams. On this surreal first-person journey, you travel through immersive audiovisual landscapes. Your subconscious choices shape the environment and the music around you, guiding you through a world of light and sound.
+</p>
 <center>
 
 
@@ -93,9 +92,9 @@ const GameAPage = (props) => {
 
 <h2>Lore</h2>
 
-You wake up in an empty, windy desert. The only thing you can see is a flickering glint far in the distance. You could choose to ignore it, suspecting it’s a mirage, but no matter which way you go, you'll find yourself drawn to yet another shimmering spot. Is it real, or just another illusion?
+<p>You wake up in an empty, windy desert. The only thing you can see is a flickering glint far in the distance. You could choose to ignore it, suspecting it’s a mirage, but no matter which way you go, you’ll find yourself drawn to yet another shimmering spot. Is it real or just another illusion?</p>
 
-As you draw closer, the shape starts to come into focus. It’s a train station. With each step, familiar sounds begin to grow louder, echoing in the empty air. Yet, when you finally reach the station and step inside, you realize—it’s completely deserted.
+<p>As you draw closer, the shape starts to come into focus. It’s a train station. With each step, familiar sounds grow louder, echoing in the empty air. Yet when you finally reach the station and step inside, you realize it’s completely deserted.</p>
 
 
 <figure className="post-content-image-game">
@@ -175,30 +174,6 @@ As you draw closer, the shape starts to come into focus. It’s a train station.
 
 
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      
- {/*   POST BODY !!!!!!!!!!*/}
-
-
-
-          <footer className="post-content-footer">
-          </footer>
-
-
-
         </article>
 
 
@@ -227,6 +202,7 @@ export const GameAPageQuery = graphql`
         frontmatter {
           title
           description
+          seoDescription
 
 
           thumbnail {

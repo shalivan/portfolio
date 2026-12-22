@@ -535,5 +535,5 @@ caption {
   /* 1. */
 }
 
-/* disable post content from being clickable */
-.post-content-body a:-webkit-any-link   { pointer-events: none !important;}
+/* Keep the original link behavior except for the fullscreen image viewer. */
+.post-content-body a:-webkit-any-link:not(.gatsby-resp-image-link) { pointer-events: none !important; }

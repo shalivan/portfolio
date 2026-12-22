@@ -1,6 +1,12 @@
 ---
 templateKey: bio-sub-page
-thumbnail: /img/pro/ogor/6003.jpg
+card:
+  category: COMMUNITY
+  role: OGOREK
+  studio: Community driven restoration
+  year: "2011"
+thumbnail: /img/pro/ogor/60032.jpg
+thumbnailPosition: "50% 80%"
 thumbnails:
   - image: /img/cam/studio/DSC_0297.png
   - image: /img/cam/studio/DSC_0382.png

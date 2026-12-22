@@ -9,7 +9,7 @@ module.exports = {
     author: siteConfig.author,
     description: siteConfig.description,
     image: siteConfig.image,
-    siteUrl: "https://clay-gatsby.netlify.app/",
+    siteUrl: siteConfig.url,
     social: {
       twitter: siteConfig.twitter,
       facebook: siteConfig.facebook,
@@ -103,7 +103,7 @@ module.exports = {
       options: {
         postCssPlugins: [
           require("postcss-easy-import")(),
-          require("postcss-custom-properties")({ preserve: false }),
+          require("postcss-custom-properties")({ preserve: true }),
           require("postcss-color-function")(),
           require("autoprefixer")({ overrideBrowserslist: ["last 1 version"] }),
         ],

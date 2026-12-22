@@ -1,5 +1,10 @@
 ---
 templateKey: bio-sub-page
+card:
+  category: FESTIVAL
+  role: GDE - Game developers festival
+  studio: Dobry Wieczór
+  year: "2012–2024"
 thumbnail: /img/pro/IMG_20200809_054739.jpg
 thumbnails:
   - image: /img/cam/studio/DSC_0297.png

@@ -17,11 +17,10 @@ const GameAFPage = (props) => {
 
     return (
         <Layout location={props.location} title={siteTitle } social={site.siteMetadata.social}>
-        <Seo keywords={[`Gatsby Theme`, `Free Gatsby Template`, `Clay Gatsby Theme`]}
+        <Seo
           title={post.frontmatter.title}
-          description={post.frontmatter.description || ''}
-          //image={post.frontmatter.thumbnail ? post.frontmatter.thumbnail.childImageSharp.gatsbyImageData.images.fallback.src : null}
-          //image={post.frontmatter.thumbnail.childImageSharp.gatsbyImageData.images.fallback.src} 
+          description={post.frontmatter.seoDescription || post.frontmatter.description}
+          image={post.frontmatter.thumbnail?.childImageSharp?.gatsbyImageData?.images.fallback.src}
         />        
 
 
@@ -69,14 +68,14 @@ const GameAFPage = (props) => {
 
 {/*   #######################################  POST CONTENT */}
 
-<div className="post-content">
+<div className="post-content article-copy game-afterfall">
 
 
-<h6>
-Afterfall, formerly known as <strong>Bourgeoisie</strong> began as a collaborative project among friends, set in the unique world of a post-apocalyptic Eastern Europe. 
- Initially conceived as an RPG, the project evolved as a fan-driven initiative and was eventually sold to Nicolas Games S.A., where it transitioned into a shooter that uses Afterfall lore.
+<p>
+Afterfall, formerly known as <strong>Bourgeoisie</strong>, began as a collaboration among friends. Originally conceived as an RPG set in post-apocalyptic Eastern Europe, it grew into a fan project.
+ It was eventually sold to Nicolas Games S.A., where it became a shooter based on Afterfall lore.
 
-</h6>
+</p>
 
 
 
@@ -85,7 +84,7 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong> began as a collaborati
                 image={getImage(post.frontmatter.thumbnail_scr001)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Unreal Engine 3 Screenshot.</figcaption>
+            <figcaption>Unreal Engine 3 screenshot.</figcaption>
 </figure>
 
 
@@ -93,8 +92,8 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong> began as a collaborati
 
 <h2>Lore </h2>
 
-<h6>In an alternate timeline where Nazi Germany developed the atom bomb just in time to stave off the Russian advance on the German homeland. This resulted in a 3-way cold war between Germany, the United States, and the Soviet Union, all of which had developed atomic weapons. The 3 superpowers eventually ended up starting World War III, devastating the surface of the Earth.
-</h6>
+<p>In an alternate timeline, Nazi Germany developed the atom bomb just in time to stave off the Russian advance into Germany. This led to a three-way cold war between Germany, the United States, and the Soviet Union, all of which had developed atomic weapons. The three superpowers eventually started World War III, devastating the surface of the Earth.
+</p>
 
 
 <figure className="post-content-image-game">
@@ -102,18 +101,17 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong> began as a collaborati
                 image={getImage(post.frontmatter.thumbnail_scr002)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Unreal Engine 3 Screenshot.</figcaption>
+            <figcaption>Unreal Engine 3 screenshot.</figcaption>
 </figure>
 
 
-<br></br>
 
 <figure className="post-content-image-game">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_model004)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Vault inhabitant mutant variations. Models done by Afterfall team.</figcaption>
+            <figcaption>Variations on the vault’s mutant inhabitants. Models by the Afterfall team.</figcaption>
 </figure>
 
 
@@ -123,7 +121,7 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong> began as a collaborati
                 image={getImage(post.frontmatter.thumbnail_model003)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Mutant boss. Models done by Afterfall team.</figcaption>
+            <figcaption>Mutant boss. Models by the Afterfall team.</figcaption>
 </figure>
 
 
@@ -133,7 +131,7 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong> began as a collaborati
                 image={getImage(post.frontmatter.thumbnail_concept004)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Concept arts done by team.</figcaption>
+            <figcaption>Concept art by the Afterfall team.</figcaption>
 </figure>
 
 
@@ -145,9 +143,7 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong> began as a collaborati
 </div>
 
 
---- 
-
-Reel showing my involvment in gameplay: 
+<p>Reel showing my work on gameplay</p>
 
 <iframe title="vimeo-player" src="https://player.vimeo.com/video/35271180?h=8d1d7dcc52" width="640" height="360" frameborder="0"    allowfullscreen></iframe>
 
@@ -165,22 +161,6 @@ Reel showing my involvment in gameplay:
 
 
 </div>
-      
- {/*   POST BODY !!!!!!!!!!*/}
-
-
-
-
-
-
-
-
-
-          <footer className="post-content-footer">
-          </footer>
-
-
-
         </article>
 
 
@@ -209,6 +189,7 @@ export const GameAFPageQuery = graphql`
         frontmatter {
           title
           description
+          seoDescription
 
 
           thumbnail {

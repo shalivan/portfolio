@@ -1,8 +1,8 @@
 ---
 templateKey: elements
-title: Clay Gatsby Theme 
+title: Design elements
 image: /img/cam/PS01.png
-description: element pages A stunning Gatsby theme designed for captivating image-centric websites, perfect for photographers, portfolios, and blogs.
+description: Typography and visual elements used in Adam Bryła’s portfolio.
 thumbnail: /img/cam/PS01.png
 heading: Main Heading
 subheading: Sub HEading

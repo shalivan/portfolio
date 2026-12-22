@@ -6,5 +6,5 @@ thumbnails:
   - image: /img/cam/humm/SHL_6719.png
 date: 2023-03-16T04:59:59.653Z
 title: HUM-BRD 
-description: "Humming Bird"
+description: "Hummingbird"
 ---

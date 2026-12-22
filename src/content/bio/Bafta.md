@@ -1,5 +1,10 @@
 ---
 templateKey: bio-sub-page
+card:
+  category: AWARDS
+  role: BAFTA
+  studio: The Astronauts
+  year: "2015"
 thumbnail: /img/pro/SHL_9245.jpg
 thumbnails:
   - image: /img/cam/studio/DSC_0297.png

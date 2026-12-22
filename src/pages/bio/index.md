@@ -1,9 +1,12 @@
 ---
 templateKey: bio-page
-thumbnail: /img/pro/AB.png
+thumbnail: /img/pro/SHL_9245.jpg
+number: 9
+pagetype:
+  - main
 date: 2020-03-02T10:17:05.133Z
-title: 
-description: Bio A stunning Gatsby theme designed for captivating image-centric websites, perfect for photographers, portfolios, and more.
+title: Bio
+description: Adam Bryła’s background in game art and art direction, with selected credits, awards and contact details.
 featuredimage: /img/pro/AB.png
 ---
 

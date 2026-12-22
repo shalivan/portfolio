@@ -17,11 +17,10 @@ const GameWFPage = (props) => {
 
     return (
         <Layout location={props.location} title={siteTitle } social={site.siteMetadata.social}>
-        <Seo keywords={[`Gatsby Theme`, `Free Gatsby Template`, `Clay Gatsby Theme`]}
+        <Seo
           title={post.frontmatter.title}
-          description={post.frontmatter.description || ''}
-          //image={post.frontmatter.thumbnail ? post.frontmatter.thumbnail.childImageSharp.gatsbyImageData.images.fallback.src : null}
-          //image={post.frontmatter.thumbnail.childImageSharp.gatsbyImageData.images.fallback.src} 
+          description={post.frontmatter.seoDescription || post.frontmatter.description}
+          image={post.frontmatter.thumbnail?.childImageSharp?.gatsbyImageData?.images.fallback.src}
         />        
 
 
@@ -69,9 +68,9 @@ const GameWFPage = (props) => {
 
 {/*   #######################################  POST CONTENT */}
 
-<div className="post-content">
-<h6>Witchfire was presented at <strong>The Game Award Show 2017</strong> revealing our <strong>new IP</strong> which is second <strong>Astronauts</strong> title. We wanted to maintain a mystical atmosphere combined with dynamic and fun gameplay. Early Access was delivered in 2023 with a 12-person team, and available now on Steam & the Epic Games Store. 
-</h6>
+<div className="post-content article-copy game-witchfire">
+<p>At <strong>The Game Awards 2017</strong>, we revealed Witchfire, our <strong>new IP</strong> and the second game from <strong>The Astronauts</strong>. We wanted to combine a mystical atmosphere with dynamic, fun gameplay. Our team of 12 launched Witchfire in Early Access in 2023. The game is now available on Steam and the Epic Games Store.
+</p>
   <center>
              <a href="https://store.steampowered.com/app/3156770/Witchfire/" target="_blank" rel="noopener noreferrer" className="button primary">
               Steam
@@ -87,55 +86,46 @@ const GameWFPage = (props) => {
                 image={getImage(post.frontmatter.thumbnail_scr002)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Raw Engine Footage by Adam Bryła</figcaption>
+            <figcaption>Raw in-engine footage by Adam Bryła</figcaption>
   </figure>
 <h2>Lore </h2>
-  <h6>Armed with strange weapons and forbidden pagan magic, hunt a powerful witch holding the key to your salvation. Witchfire is a dark fantasy first person shooter.</h6>
+  <p>Armed with strange weapons and forbidden pagan magic, you hunt a powerful witch who holds the key to your salvation. Witchfire is a dark fantasy first-person shooter.</p>
   <figure className="post-content-image-game">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_scr003)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Raw Engine Footage by Digital Frontiers. </figcaption>
+            <figcaption>Raw in-engine footage by Digital Frontiers</figcaption>
   </figure>
 <h2>Articles </h2>
-  <h6>My contributions to the Astronauts blog during Witchfire development include a selection of articles I authored:
-  <h3 id="unordered">
-          </h3>
-        <ul>
-          <ul>
-            <li><a href="https://www.theastronauts.com/2019/03/art-direction-wallpapers/" target="_blank" rel="noopener noreferrer"> <strong>Art Direction Note</strong> - where I tackle inspirations and choices behind our art direction decisions</a>       
-  </li>
-          </ul>
-        </ul>
-  </h6>
+  <div className="project-notes">
+  I wrote this article for The Astronauts’ blog during the development of Witchfire.
+  <ul>
+    <li><a href="https://www.theastronauts.com/2019/03/art-direction-wallpapers/" target="_blank" rel="noopener noreferrer"> <strong>Art Direction Note</strong> – I discuss the influences and choices that shaped our art direction.</a></li>
+  </ul>
+</div>
 
 <figure className="post-content-image-game">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_keyart_sketch)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Key Art sketches by Snapfingers.</figcaption>
+            <figcaption>Key art sketches by Snapfingers</figcaption>
 </figure>
 
 
 
 <h2>Awards </h2>
-<h6>
-Even though the game is in early access, we were nominated for some awards:
-</h6>
-<h6>Nominee
-  <h3 id="unordered">
-          </h3>
-          <ul>
-          <ul>
-            <li><strong>Best game design</strong> at Digital Dragons</li>
-          </ul>
-          <ul>
-            <li><strong>Best game art</strong> at Digital Dragons</li>
-          </ul>
-          </ul>
-  </h6>
+<p>
+Witchfire received award nominations while in Early Access.
+</p>
+<div className="project-notes">
+  Nominee
+  <ul>
+    <li><strong>Best Game Design</strong> at Digital Dragons</li>
+    <li><strong>Best Game Art</strong> at Digital Dragons</li>
+  </ul>
+</div>
 
       {/* <hr />
       <figure className="post-content-image-game">
@@ -163,7 +153,7 @@ Even though the game is in early access, we were nominated for some awards:
                 image={getImage(post.frontmatter.thumbnail_scr001)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Raw Engine Footage by Adam Bryła</figcaption>
+            <figcaption>Raw in-engine footage by Adam Bryła</figcaption>
 </figure>
 
 
@@ -172,7 +162,7 @@ Even though the game is in early access, we were nominated for some awards:
 
 
 
-          <h5 id="blockquote">
+          <h5>
             <strong>IGN - Jarrett Green</strong>
           </h5>
           <blockquote>
@@ -183,24 +173,13 @@ Even though the game is in early access, we were nominated for some awards:
 
 
 <h2>Media </h2>
-  <h6>
-
+  <div className="project-notes">
   <ul>
-          <ul>
-            <li><a href="https://www.youtube.com/-zqjNkdXT94" target="_blank" rel="noopener noreferrer"> <strong></strong> Trailer  that revealed the game at The Game Awards 2019 gala.</a>       
-            </li>
-            <li><a href="https://youtu.be/QsRX_hGy33A" target="_blank" rel="noopener noreferrer"> <strong></strong> Witchfire - The Wailing Tower Update Teaser.</a>       
-            </li>
-            <li><a href="https://youtu.be/UM8JVyKtzuI" target="_blank" rel="noopener noreferrer"> <strong></strong> Witchfire - NVIDIA CES 2023.</a>       
-            </li>
-            
-          </ul>
-          <ul>
-          </ul>
-          </ul>
-
-  
-  </h6>
+    <li><a href="https://www.youtube.com/-zqjNkdXT94" target="_blank" rel="noopener noreferrer"> Reveal trailer from The Game Awards 2019.</a></li>
+    <li><a href="https://youtu.be/QsRX_hGy33A" target="_blank" rel="noopener noreferrer"> Witchfire - The Wailing Tower Update Teaser.</a></li>
+    <li><a href="https://youtu.be/UM8JVyKtzuI" target="_blank" rel="noopener noreferrer"> Witchfire - NVIDIA CES 2023.</a></li>
+  </ul>
+</div>
 
 
 
@@ -226,20 +205,6 @@ https://x.com/TheAstroCrew/status/1823105934702288918
 
 
 </div>
-      
- {/*   POST BODY !!!!!!!!!!*/}
-
-
-
-
-          <footer className="author-meta">
-          <a href="#">&#x27A4; &#x2794; &#x21a2; &#x279C; &#x27A4; back  &#x21a3; next &#x21de; up &#10602;  &#x21e7; </a>  &nbsp;&nbsp;&nbsp;  | &nbsp;&nbsp;&nbsp;<a href="/portfolio/">home &#x21e7; &#x290A; </a>  &nbsp;&nbsp;&nbsp;   | &nbsp;&nbsp;&nbsp;  <a href="/portfolio/games/TheVanishingOfEthanCarter/"> previous game </a>
-          
-          
-          </footer>
-
-          
-
         </article>
 
 
@@ -268,6 +233,7 @@ export const GameWFPageQuery = graphql`
         frontmatter {
           title
           description
+          seoDescription
 
 
 

@@ -3,7 +3,7 @@ templateKey: exhibitions-sub-page
 thumbnail: /img/cam/PS01.png
 date: 2023-03-16T04:59:59.653Z
 title: Sold 1
-description: "Generate Lorem Ipsum placeholder text. Select the number of characters, words, sentences or paragraphs, and hit generate!"
+description: Selected work from Adam Bryła’s archive.
 ---
 
 templateKey: exhibitions-sub-page

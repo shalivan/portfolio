@@ -1,9 +1,9 @@
 ---
 templateKey: news-page
-title: OLD 
+title: News
 date: 2023-03-02T10:17:05.133Z
 thumbnail: /img/cam/PS01.png
-description: Explore timely updates and stories on our Clay theme News page. Stay informed, inspired, and engaged with our latest articles and news.
+description: News and updates from Adam Bryła’s art and game development projects.
 featuredimage: /img/cam/PS01.png
 ---
 
