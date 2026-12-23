@@ -113,13 +113,13 @@ export default function ArticleViewer({ children }) {
     if (!article) return
     // Bind to stable wrappers, excluding Gatsby placeholders and navigation icons.
     const targets = Array.from(article.querySelectorAll(
-      ".gatsby-image-wrapper, .gatsby-resp-image-link, img.typo-logo"
+      ".gatsby-image-wrapper, .gatsby-resp-image-link, .post-content-image:has(> img.typo-logo)"
     ))
     function open(event) {
       if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
       const photos = targets.map(target => target.matches("img") ? target :
-        target.querySelector("img[data-main-image], img.gatsby-resp-image-image"))
+        target.querySelector("img[data-main-image], img.gatsby-resp-image-image, img.typo-logo"))
       const start = targets.indexOf(event.currentTarget)
       if (!photos[start]) return
       event.preventDefault()

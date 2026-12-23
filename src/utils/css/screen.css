@@ -59,6 +59,7 @@ figcaption {
 }
 
 .category-title {
+  margin-top: 0.75em;
   line-height: 1.15;
   font-size: clamp(3.2rem, 5vw, 7.2rem);
 }
@@ -93,6 +94,8 @@ figcaption {
 
 /* Layout
 /* ---------------------------------------------------------- */
+.site-main:has(#swup > .category-title) { padding-top: 1.5rem; }
+
 .site-main {
     padding-top: 3rem;
     padding-bottom: 3rem;
@@ -1087,8 +1090,14 @@ html.dark-mode .typo-logo {
   pointer-events: auto;
 }
 
-.article-top[hidden] {
-  display: none;
+
+.article-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 309;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .article-return {
@@ -1212,20 +1221,20 @@ html.dark-mode .typo-logo {
 }
 
 /* During the return keep tracking the edge, but shrink the artwork in place. */
-.article-top[hidden] ~ .article-left {
+.article-top[aria-busy] ~ .article-left {
   pointer-events: none;
 }
 
 /* If the cursor leaves during the scroll, don't resume a half-finished fade. */
-.article-top[hidden] ~ .article-left[data-visible="false"] {
+.article-top[aria-busy] ~ .article-left[data-visible="false"] {
   transition: none;
 }
 
-.article-top[hidden] ~ .article-side.article-left svg {
+.article-top[aria-busy] ~ .article-side.article-left svg {
   scale: 0;
 }
 
-.article-top[hidden] ~ .article-left .edge-glyph {
+.article-top[aria-busy] ~ .article-left .edge-glyph {
   opacity: 0;
 }
 
@@ -1251,7 +1260,7 @@ html.dark-mode .typo-logo {
     transition: scale 230ms cubic-bezier(0.2, 0.75, 0.25, 1);
   }
   .article-side[data-pressed="true"] svg,
-  .article-top[hidden] ~ .article-left svg,
+  .article-top[aria-busy] ~ .article-left svg,
   .article-side:active svg,
   .article-return:active svg,
   .nav-dot:active .menu-dot {
@@ -1276,7 +1285,38 @@ html.dark-mode .typo-logo {
 }
 
 article [data-article-photo] {
+  position: relative;
   cursor: zoom-in;
+}
+
+@media (hover: hover) {
+  article [data-article-photo]::after {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--color-bg), var(--color-bg)) center / 10px 1.5px no-repeat,
+      linear-gradient(var(--color-bg), var(--color-bg)) center / 1.5px 10px no-repeat,
+      var(--color-base);
+    box-shadow: 0 1px 5px #0003;
+    transform: scale(0);
+  }
+
+  .site-wrapper:not(:has(.article-side[data-active="true"], .photo-viewer)) article [data-article-photo]:hover::after {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  article [data-article-photo]::after {
+    transition: transform 190ms ease-out;
+  }
 }
 
 .site-wrapper:has(.article-side[data-active="true"]) [data-article-photo] {
@@ -1355,6 +1395,43 @@ html:has(.photo-viewer) {
 .game-awakening {
   --game-paper: #f1eff7;
   --game-night: #24212e;
+}
+
+.post-content-game:has(.game-image-wide) {
+  container-type: inline-size;
+}
+
+.article-copy .post-content-image-game.game-image-wide {
+  width: 100cqi;
+}
+
+.game-image-wide .kg-image,
+.game-image-wide .kg-image img {
+  width: 100%;
+  max-width: none !important;
+  border-radius: 0;
+}
+
+figure.post-content-image-game {
+  position: relative;
+}
+
+figure.post-content-image-game > figcaption:not(:empty) {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  margin: 0;
+  padding: clamp(2.4rem, 5vw, 6rem) clamp(1.2rem, 2vw, 2.4rem) clamp(1rem, 1.5vw, 2rem);
+  color: #bcbcbc;
+  background: linear-gradient(transparent, rgb(0 0 0 / 72%));
+  font: 300 clamp(1.15rem, 1.05vw, 1.3rem)/1.4 var(--font-title);
+  text-align: left;
+  pointer-events: none;
+}
+
+figure.post-content-image-game > figcaption strong {
+  color: #d4d4d4;
+  font-weight: 600;
 }
 
 .post-content-game > .post-content-image-game {

@@ -43,12 +43,13 @@ const GameWFPage = (props) => {
       }
 
           {post.frontmatter.thumbnail && (
-            <div className="post-content-image-game">
+            <figure className="post-content-image-game">
               <GatsbyImage
                 image={getImage(post.frontmatter.featuredimage)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            </div>
+              <figcaption>Key art sketches by <strong>Snapfingers</strong></figcaption>
+            </figure>
           )} 
 
 
@@ -81,12 +82,12 @@ const GameWFPage = (props) => {
               </a> 
 
   </center>
-  <figure className="post-content-image-game">
+  <figure className="post-content-image-game game-image-wide">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_scr002)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Raw in-engine footage by Adam Bryła</figcaption>
+            <figcaption>Raw in-engine footage by <strong>Adam Bryła</strong></figcaption>
   </figure>
 <h2>Lore </h2>
   <p>Armed with strange weapons and forbidden pagan magic, you hunt a powerful witch who holds the key to your salvation. Witchfire is a dark fantasy first-person shooter.</p>
@@ -95,7 +96,7 @@ const GameWFPage = (props) => {
                 image={getImage(post.frontmatter.thumbnail_scr003)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Raw in-engine footage by Digital Frontiers</figcaption>
+            <figcaption>Raw in-engine footage by <strong>Digital Frontiers</strong></figcaption>
   </figure>
 <h2>Articles </h2>
   <div className="project-notes">
@@ -110,7 +111,7 @@ const GameWFPage = (props) => {
                 image={getImage(post.frontmatter.thumbnail_keyart_sketch)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Key art sketches by Snapfingers</figcaption>
+            <figcaption>Key art sketches by <strong>Snapfingers</strong></figcaption>
 </figure>
 
 
@@ -153,7 +154,7 @@ Witchfire received award nominations while in Early Access.
                 image={getImage(post.frontmatter.thumbnail_scr001)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            <figcaption>Raw in-engine footage by Adam Bryła</figcaption>
+            <figcaption>Raw in-engine footage by <strong>Adam Bryła</strong></figcaption>
 </figure>
 
 

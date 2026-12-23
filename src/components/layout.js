@@ -51,6 +51,7 @@ function ThemeToggle() {
 
 const Layout = props => {
   const data = useLocation()
+  const gallery = /\/(games|dev|pro|cam|typo|projects)\/?$/.test(data.pathname)
   const article = data.pathname.match(/\/(games|cam|dev|pro|typo|projects)\/[^/]+\/?$/)
   const { title, children } = props
   // const path = props&&props.location&&props.location
@@ -158,7 +159,7 @@ const Layout = props => {
           {children}
         </div>
       </main>
-      {props.home && !toggleNav && <ArticleNavigation topOnly />}
+      {(props.home || gallery) && !toggleNav && <ArticleNavigation topOnly />}
       {article && !toggleNav && (
         <ArticleViewer key={data.pathname}>
           <ArticleNavigation category={article[1]} pathname={data.pathname} fromGallery={data.state?.fromGallery} />

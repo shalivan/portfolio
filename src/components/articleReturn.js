@@ -11,16 +11,16 @@ export default function ArticleNavigation({ category, pathname, fromGallery, top
   const ripple = React.useContext(NavigationRipple)
   const topButton = React.useRef(null)
   const button = React.useRef(null)
+  const shade = React.useRef(null)
   const icon = React.useRef(null)
   const leaving = React.useRef(false)
 
   function scrollToTop() {
     const top = topButton.current
+    if (top.hasAttribute("aria-busy")) return
     const rect = top.querySelector("svg").getBoundingClientRect()
-    // Capture the pressed size before hiding the interactive button.
     ripple.start("top", rect.left + rect.width / 2, rect.top + rect.height / 2, rect.width / 2)
-    top.hidden = true
-    top.dataset.visible = "false"
+    top.setAttribute("aria-busy", "true")
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })
   }
@@ -75,25 +75,29 @@ export default function ArticleNavigation({ category, pathname, fromGallery, top
     }
 
     function finishReturn() {
-      if (top.hidden) top.hidden = false
+      if (top.hasAttribute("aria-busy")) top.removeAttribute("aria-busy")
     }
 
     function update(event) {
-      const y = window.scrollY
-      // Only a real upward scroll reveals the dot. Ignore the smooth trip
-      // to the top, resize callbacks and elastic overscroll at the bottom.
-      // Keep the left control collapsed until we reach the header or reverse.
+      const maxY = page.scrollHeight - page.clientHeight
+      const y = Math.min(window.scrollY, maxY)
+      const atBottom = y >= maxY - 1
+      const threshold = page.clientHeight / 2
+      // The threshold only controls entry. Keep the arrow until the top.
       if (y <= 0 || y > previousY) finishReturn()
-      if (y <= page.clientHeight || (event?.type === "scroll" && y !== previousY)) {
-        const visible = !top.hidden && y > page.clientHeight && y < previousY
-        if (visible !== (top.dataset.visible === "true")) top.dataset.visible = String(visible)
+      if (atBottom || y <= 0 || (event?.type === "scroll" && y !== previousY)) {
+        const shown = top.dataset.visible === "true"
+        const visible = atBottom ? maxY >= threshold :
+          y > 0 && y < previousY && (shown || previousY >= threshold)
+        if (visible !== shown) top.dataset.visible = String(visible)
       }
-      previousY = Math.min(y, page.scrollHeight - page.clientHeight)
+      previousY = y
       if (!control) return
-      if (window.scrollY + page.clientHeight < page.scrollHeight - 1) {
+      if (!atBottom) {
         if (!control.hidden) {
           detachInput()
           control.hidden = true
+          shade.current.style.opacity = 0
           distance = 0
           cancelAnimationFrame(frame)
           frame = 0
@@ -108,7 +112,7 @@ export default function ArticleNavigation({ category, pathname, fromGallery, top
         window.addEventListener("touchstart", startTouch, { passive: true })
         window.addEventListener("touchmove", drag, { passive: false })
       }
-      travel = Math.max(1, page.clientHeight / 2)
+      travel = Math.max(page.clientHeight / 3, page.clientHeight / 2 - 100)
       distance = Math.min(distance, travel)
       animate()
     }
@@ -130,6 +134,8 @@ export default function ArticleNavigation({ category, pathname, fromGallery, top
       height += Math.max(-limit, Math.min(step, limit))
       if (reduced.matches || Math.abs(target - height) < 0.5) height = target
 
+      const progress = reduced.matches ? distance / travel : (height + radius) / (travel + radius)
+      shade.current.style.opacity = 0.72 * Math.max(0, progress)
       control.style.setProperty("--rise", `${height}px`)
       icon.current.draw(reduced.matches ? 2 * radius : height)
 
@@ -191,11 +197,12 @@ export default function ArticleNavigation({ category, pathname, fromGallery, top
       </button>
       {!topOnly && (
         <>
+          <div ref={shade} className="article-shade" aria-hidden="true" />
           <button ref={button} type="button" className="article-return" hidden
             aria-label="Return to gallery" title="Scroll further or click to return" onClick={returnFromBottom}>
             <EdgeIcon ref={icon} />
           </button>
-          <ArticleSides category={category} pathname={pathname} fromGallery={fromGallery} onClose={goBack} topButton={topButton} />
+          <ArticleSides category={category} pathname={pathname} fromGallery={fromGallery} topButton={topButton} />
         </>
       )}
     </>

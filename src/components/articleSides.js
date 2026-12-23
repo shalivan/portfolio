@@ -40,7 +40,7 @@ function useArticles(category) {
   }))
 }
 
-export function SideLink({ article, side, active, pressed, fromGallery, onPhoto, onClose, topButton }) {
+export function SideLink({ article, side, active, pressed, fromGallery, onPhoto, topButton }) {
   const ripple = React.useContext(NavigationRipple)
   const container = React.useRef(null)
   const icon = React.useRef(null)
@@ -49,8 +49,7 @@ export function SideLink({ article, side, active, pressed, fromGallery, onPhoto,
   const [focused, setFocused] = React.useState(false)
   const shown = active || focused
   const direction = side === "left" ? "Previous" : "Next"
-  const isExit = !article && !onPhoto
-  const label = isExit ? "Close article and return to gallery" : direction + (onPhoto ? " photo" : " article")
+  const label = direction + (onPhoto ? " photo" : " article")
   const Control = article ? Link : "button"
   function onArticleClick(event) {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
@@ -58,7 +57,7 @@ export function SideLink({ article, side, active, pressed, fromGallery, onPhoto,
   }
   const action = article
     ? { to: article.path, replace: true, state: { fromGallery }, onClick: onArticleClick }
-    : { type: "button", onClick: onPhoto || onClose }
+    : { type: "button", onClick: onPhoto }
 
   React.useEffect(() => {
     const target = shown ? openDepth : -2 * radius
@@ -66,7 +65,7 @@ export function SideLink({ article, side, active, pressed, fromGallery, onPhoto,
     if (start === target) return
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     // Reposition while collapsed, even if the pointer just re-entered the edge.
-    const duration = reduced || topButton?.current?.hidden ? 0 : (shown ? 220 : 600)
+    const duration = reduced || topButton?.current?.hasAttribute("aria-busy") ? 0 : (shown ? 220 : 600)
     const startTime = performance.now()
     let frame
     function draw(time) {
@@ -92,7 +91,7 @@ export function SideLink({ article, side, active, pressed, fromGallery, onPhoto,
         onFocus={event => setFocused(event.target.matches(":focus-visible"))}
         onBlur={() => setFocused(false)}
       >
-        <EdgeIcon ref={icon} side isExit={isExit} initiallyOpen={initiallyOpen}
+        <EdgeIcon ref={icon} side initiallyOpen={initiallyOpen}
           centerRef={onPhoto ? undefined : ripple[side]} />
       </Control>
     </div>
@@ -101,7 +100,7 @@ export function SideLink({ article, side, active, pressed, fromGallery, onPhoto,
 
 export function edgeAt(x, y, current) {
   const width = document.documentElement.clientWidth
-  const edge = width * 0.12
+  const edge = width * 0.15
   // Keep the emerging circle reachable even on narrow screens.
   const nearArrow = Math.abs(y - window.innerHeight / 2) < 70
   if (x <= edge || (current === "left" && nearArrow && x < 166)) return "left"
@@ -162,25 +161,26 @@ export function useEdgeHover(rememberArticle = false) {
   return { side, pressed }
 }
 
-export default function ArticleSides({ category, pathname, fromGallery, onClose, topButton }) {
+export default function ArticleSides({ category, pathname, fromGallery, topButton }) {
   const ripple = React.useContext(NavigationRipple)
   const articles = useArticles(category)
   const index = articles.findIndex(item =>
     withPrefix(item.path).replace(/\/$/, "") === decodeURI(pathname).replace(/\/$/, "")
   )
   const { side, pressed } = useEdgeHover(true)
-  const previous = articles[index - 1]?.path
-  const next = index >= 0 ? articles[index + 1]?.path : undefined
+  const hasNeighbors = index >= 0 && articles.length > 1
+  const previous = articles[index - 1] || articles[articles.length - 1]
+  const next = articles[index + 1] || articles[0]
 
   React.useEffect(() => {
-    if (index < 0) return
+    if (!hasNeighbors) return
     // Clicks can arrive before the first animation frame or without a move.
     function open(event) {
       if (event.defaultPrevented || !event.detail || event.button !== 0 ||
           event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
       if (event.pointerType ? event.pointerType !== "mouse" : !window.matchMedia("(hover: hover)").matches) return
       const edge = edgeAt(event.clientX, event.clientY, side)
-      if (!edge || (edge === "left" && topButton.current?.hidden) || !window.getSelection()?.isCollapsed) return
+      if (!edge || (edge === "left" && topButton.current?.hasAttribute("aria-busy")) || !window.getSelection()?.isCollapsed) return
       // Capture edge clicks before the photo viewer, including Markdown image links.
       if (event.target.closest("[data-article-photo]")) {
         event.preventDefault()
@@ -188,21 +188,20 @@ export default function ArticleSides({ category, pathname, fromGallery, onClose,
       } else if (event.target.closest("a, button, input, textarea, select, video, audio, [contenteditable]")) {
         return
       }
-      const path = edge === "left" ? previous : next
-      if (!path) return onClose()
+      const path = (edge === "left" ? previous : next).path
       burst(ripple, edge)
       navigate(path, { replace: true, state: { fromGallery } })
     }
     window.addEventListener("click", open, true)
     return () => window.removeEventListener("click", open, true)
-  }, [index, previous, next, fromGallery, side, onClose, ripple, topButton])
+  }, [hasNeighbors, previous, next, fromGallery, side, ripple, topButton])
 
-  if (index < 0) return null
+  if (!hasNeighbors) return null
   return (
     <>
-      <SideLink side="left" article={articles[index - 1]} active={side === "left"} pressed={pressed}
-        fromGallery={fromGallery} onClose={onClose} topButton={topButton} />
-      <SideLink side="right" article={articles[index + 1]} active={side === "right"} pressed={pressed} fromGallery={fromGallery} onClose={onClose} />
+      <SideLink side="left" article={previous} active={side === "left"} pressed={pressed}
+        fromGallery={fromGallery} topButton={topButton} />
+      <SideLink side="right" article={next} active={side === "right"} pressed={pressed} fromGallery={fromGallery} />
     </>
   )
 }
