@@ -51,7 +51,7 @@ function ThemeToggle() {
 
 const Layout = props => {
   const data = useLocation()
-  const article = data.pathname.match(/\/(games|cam|dev|pro|typo|bio)\/[^/]+\/?$/)
+  const article = data.pathname.match(/\/(games|cam|dev|pro|typo|projects)\/[^/]+\/?$/)
   const { title, children } = props
   // const path = props&&props.location&&props.location
 
@@ -127,6 +127,9 @@ const Layout = props => {
 
               <li className={`nav-home  ${data.pathname.includes('/typo') ? 'nav-current' : ""} `} role="menuitem">
                 <Link to={`/typo`}>typo</Link>
+              </li>
+              <li className={data.pathname.includes("/projects") ? "nav-home nav-current" : "nav-home"} role="menuitem">
+                <Link to="/projects/">projects</Link>
               </li>
             </ul>
           </nav>

@@ -1,21 +1,20 @@
 ---
-templateKey: bio-sub-page
+templateKey: projects-sub-page
+galleryPosition: 4
 card:
   category: COMMUNITY
-  role: Art Studio
-  studio: STAR JEROZOLIMA
-  year: "2016"
-thumbnail: /img/cam/studio/DSC_0382.png
+  role: OGOREK
+  studio: Community driven restoration
+  year: "2011"
+thumbnail: /img/pro/ogor/60032.jpg
+thumbnailPosition: "50% 80%"
 thumbnails:
   - image: /img/cam/studio/DSC_0297.png
   - image: /img/cam/studio/DSC_0382.png
   - image: /img/cam/studio/DSC_0368.png
   - image: /img/cam/studio/DSC_0377.png
   - image: /img/cam/studio/DSC_0378.png
-date: 2012-03-16T04:59:59.653Z
-title: JEROZOLIMA ARTSTUDIO 
+date: 2000-03-16T04:59:59.653Z
+title: OGÓR MILLENIUM
 description: "Studio. Jerozolimasie 57"
 ---
-
-Matecznik Art studio 
-Ksiazka 

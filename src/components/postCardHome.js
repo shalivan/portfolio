@@ -10,7 +10,7 @@ export default function PostCardHome({ node }) {
     : thumbnail?.childImageSharp?.fluid?.src
   const variant = path.startsWith("/games/")
     ? "post-card-cover"
-    : ["/pro", "/typo", "/bio"].includes(path)
+    : ["/pro", "/typo", "/projects"].includes(path)
       ? "post-card-square"
       : "post-card-wide"
 

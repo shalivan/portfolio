@@ -3,16 +3,16 @@ import React from "react"
 import { Link } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 
-export default function PostCardBio({ node }) {
+export default function PostCardProject({ node }) {
   const { title, card, thumbnail, thumbnailPosition } = node.frontmatter
   const image = getImage(thumbnail)
   const path = `/${node.fields.slug.split("/").slice(2, -1).join("/")}`
 
   return (
-    <article className={`post-card post-card-large-bio post ${image ? "with-image" : "no-image"}`}>
+    <article className={`post-card post-card-large-project post ${image ? "with-image" : "no-image"}`}>
       <Link state={{ fromGallery: true }} to={path} className="post-card-link">
         {image && (
-          <GatsbyImage className="bio-image" image={image} objectPosition={thumbnailPosition} alt="" loading="lazy" />
+          <GatsbyImage className="project-image" image={image} objectPosition={thumbnailPosition} alt="" loading="lazy" />
         )}
         <div className="post-card-content">
           {card ? <CoverDetails card={card} /> : <h2 className="post-card-title">{title}</h2>}

@@ -16,7 +16,7 @@ function useArticles(category) {
   const { allMarkdownRemark } = useStaticQuery(graphql`
     query ArticleNeighbors {
       allMarkdownRemark(
-        filter: { frontmatter: { templateKey: { regex: "/^(game_|(pro|cam|dev|typo|bio)-sub-page$)/" } } }
+        filter: { frontmatter: { templateKey: { regex: "/^(game_|(pro|cam|dev|typo|projects)-sub-page$)/" } } }
         sort: { frontmatter: { date: DESC } }
       ) {
         edges {

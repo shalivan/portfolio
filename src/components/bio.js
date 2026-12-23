@@ -1,40 +1,24 @@
 import React from "react"
 import { graphql, Link, useStaticQuery, withPrefix } from "gatsby"
-import PostCardBio from "./postCardBio"
 import { profiles } from "../../siteConfig"
 
+const softwareNames = {
+  Soft_G: "Gaea",
+  Soft_H: "Houdini",
+  Soft_IM: "InstaMAT",
+  Soft_S: "Substance",
+  Soft_U: "Unreal Engine 4",
+  Soft_Z: "ZBrush",
+}
+
 export default function Bio({ standalone = false }) {
-  const { allMarkdownRemark, software } = useStaticQuery(graphql`
-    query BioCards {
+  const { software } = useStaticQuery(graphql`
+    query BioSoftware {
       software: allFile(
         filter: { sourceInstanceName: { eq: "uploads" }, relativeDirectory: { eq: "pro" }, name: { regex: "/^Soft_/" }, extension: { eq: "png" } }
         sort: { name: ASC }
       ) {
-        nodes {
-          name
-          relativePath
-        }
-      }
-      allMarkdownRemark(
-        filter: { frontmatter: { templateKey: { eq: "bio-sub-page" } } }
-        limit: 30
-        sort: { frontmatter: { date: DESC } }
-      ) {
-        nodes {
-          fields {
-            slug
-          }
-          frontmatter {
-            title
-            card { category role studio year }
-            thumbnailPosition
-            thumbnail {
-              childImageSharp {
-                gatsbyImageData(width: 1920, layout: CONSTRAINED)
-              }
-            }
-          }
-        }
+        nodes { name relativePath }
       }
     }
   `)
@@ -43,35 +27,16 @@ export default function Bio({ standalone = false }) {
     <section id="bio" className="bio-section" aria-label="Bio">
       <div className="bio-panel">
         <div className="bio-grid">
+          <h2 className="category-title">BIO</h2>
           <div className="bio-copy bio-intro">
             <p>
-              Researching space and environmental dynamics for real-time engines.
-              Enthralled by Art, Culture, IP creation, and R&D, with a particular
-              emphasis on Visual Arts, especially in areas like Spaces, Proceduralism,
-              and Shading. Focused on contributing to unconventional projects and
-              pushing creative boundaries. Recently diving deep into game development.
+              Researching the field of Worldbuilding, R&D & Visual Systems.<br />
+              Art Director at The Astronauts (Poland), operating at the hands-on intersection of visual direction and technical execution.<br />
+              Played a key role in the visual foundations and IP creation of projects including Afterfall, The Vanishing of Ethan Carter, and Witchfire.<br />
+              Deep into procedural systems, real-time shading, and Houdini-driven pipelines.
             </p>
-
-            <hr />
-            <h2>Awards</h2>
-            <ul>
-              <li>
-                <a
-                  href="https://awards.bafta.org/award/2015/games/game-innovation"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  BAFTA for <strong>“Game Innovation”</strong>
-                </a>{" "}
-                (2015). With additional nominations in the categories of{" "}
-                <strong>“Debut Game”</strong> and <strong>“Original Property”</strong>
-              </li>
-              <li>VMAG for <strong>“Indie 2014”</strong> (2014)</li>
-              <li>EDGE Award for <strong>“Best Visual Design”</strong></li>
-              <li>Digital Dragons for <strong>“Best Visual Art”</strong></li>
-            </ul>
-
           </div>
+          <hr />
           <div className="bio-copy bio-credits">
             <h2>Credits</h2>
             <h3>Credited as Art Director</h3>
@@ -95,26 +60,68 @@ export default function Bio({ standalone = false }) {
             </ul>
 
           </div>
+          <div className="bio-copy bio-awards">
+            <h2>Awards</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://awards.bafta.org/award/2015/games/game-innovation"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  BAFTA for <strong>“Game Innovation”</strong>
+                </a>{" "}
+                (2015)
+              </li>
+              <li>VMAG for <strong>“Indie 2014”</strong> (2014)</li>
+              <li>EDGE Award for <strong>“Best Visual Design”</strong></li>
+              <li>Digital Dragons for <strong>“Best Visual Art”</strong></li>
+            </ul>
+
+            <h2>Nominations</h2>
+            <h3>The Vanishing of Ethan Carter (2014)</h3>
+            <p><strong>2015</strong></p>
+            <ul>
+              <li><strong>British Academy Games Awards (BAFTA)</strong>
+                <ul>
+                  <li>Debut Game</li>
+                  <li>Game Innovation</li>
+                  <li>Original Property</li>
+                </ul>
+              </li>
+              <li><strong>Game Developers Choice Awards (GDCA)</strong>
+                <ul>
+                  <li>Innovation Award <em>(Finalist)</em></li>
+                  <li>Best Debut <em>(Finalist)</em></li>
+                  <li>Best Narrative <em>(Finalist)</em></li>
+                  <li>Best Visual Art <em>(Honorable Mention)</em></li>
+                </ul>
+              </li>
+            </ul>
+            <h3>Witchfire (Early Access: 2023–2026)</h3>
+            <p><strong>2024</strong></p>
+            <ul>
+              <li><strong>Digital Dragons Awards</strong>
+                <ul>
+                  <li>Best Polish Game</li>
+                  <li>Best Polish Game Design</li>
+                  <li>Best Polish Game Visual Art</li>
+                  <li>Best Polish Narrative</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
           <div className="bio-copy bio-tools">
             <h2>Software</h2>
             <div className="bio-software">
-                {software.nodes.map(({ name, relativePath }) => (
-                  <img
-                    key={name}
-                    src={withPrefix("/img/" + relativePath)}
-                    alt={name.slice(5).replace(/_/g, " ")}
-                    loading="lazy"
-                  />
-                ))}
+              {software.nodes.map(({ name, relativePath }) => (
+                <img key={name} src={withPrefix("/img/" + relativePath)}
+                  alt={softwareNames[name] || name.slice(5).replace(/_/g, " ")} loading="lazy" />
+              ))}
             </div>
 
           </div>
         </div>
-      </div>
-      <div className="post-feed">
-        {allMarkdownRemark.nodes.map(node => (
-          <PostCardBio key={node.fields.slug} node={node} />
-        ))}
       </div>
 
       {standalone && (

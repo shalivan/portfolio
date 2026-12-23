@@ -1,9 +1,6 @@
 ---
 templateKey: bio-page
 thumbnail: /img/pro/SHL_9245.jpg
-number: 9
-pagetype:
-  - main
 date: 2020-03-02T10:17:05.133Z
 title: Bio
 description: Adam Bryła’s background in game art and art direction, with selected credits, awards and contact details.
