@@ -1405,11 +1405,114 @@ html:has(.photo-viewer) {
   width: 100cqi;
 }
 
+.article-copy .post-content-image-game.game-map-attached {
+  margin-bottom: 0;
+}
+
+.article-copy :is(.game-band-parchment, .game-band-white) {
+  position: relative;
+  width: 100cqi;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0 0 var(--article-gap);
+  padding-block: var(--article-gap);
+  padding-inline: max(clamp(1.6rem, 3vw, 4rem), calc((100cqi - var(--article-width) * 1.2) / 2));
+  color: #1b1f19;
+  --color-base: #1b1f19;
+}
+
+.article-copy .game-band-parchment {
+  background-color: #b39865;
+}
+
+.article-copy .game-band-white {
+  background-color: #ffffff;
+}
+
+.article-copy :is(.game-band-parchment, .game-band-white) > h2:first-child {
+  margin-top: 0;
+}
+
+.article-copy :is(.game-band-parchment, .game-band-white) > p:last-child {
+  margin-bottom: 0;
+}
+
+.article-copy .post-content-image-game.game-image-text {
+  width: 100%;
+  left: auto;
+  transform: none;
+}
+
+.article-copy .game-image-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: var(--article-gap) 0;
+}
+
+.article-copy .game-image-pair.game-image-wide {
+  position: relative;
+  width: 100cqi;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.article-copy .game-image-pair .post-content-image-game {
+  margin: 0;
+  width: 100%;
+  left: auto;
+  transform: none;
+}
+
+.article-copy .game-image-pair .kg-image {
+  height: 100%;
+}
+
+.article-copy .game-image-pair .kg-image img {
+  height: 100%;
+  object-fit: cover;
+}
+
 .game-image-wide .kg-image,
 .game-image-wide .kg-image img {
   width: 100%;
   max-width: none !important;
   border-radius: 0;
+}
+
+.game-lore-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 3vw, 3.6rem);
+  align-items: start;
+  margin: var(--article-gap) 0;
+}
+
+.game-lore-text > h2:first-child {
+  margin-top: 0;
+}
+
+.game-lore-text > p:last-child {
+  margin-bottom: 0;
+}
+
+.game-lore-gifs {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.2rem, 1.8vw, 2rem);
+}
+
+.game-lore-gifs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--image-radius);
+}
+
+@media (max-width: 700px) {
+  .game-lore-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 figure.post-content-image-game {
@@ -1455,12 +1558,20 @@ figure.post-content-image-game > figcaption strong {
   border-radius: 0 0 var(--image-radius) var(--image-radius);
 }
 
+.post-content-game > .article-copy:is(.game-ethancarter, .game-witchfire, .game-afterfall) {
+  padding-inline: max(clamp(1.6rem, 3vw, 4rem), calc((100% - var(--article-width) * 1.2) / 2));
+}
+
 html.dark-mode .post-content-game > .article-copy {
   background-color: var(--game-night);
 }
 
 .post-content-game > .article-copy > :last-child {
   margin-bottom: 0;
+}
+
+.post-content-game > .article-copy:has(> .game-image-closing:last-child) {
+  padding-bottom: 0;
 }
 
 /* Bio */

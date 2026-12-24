@@ -43,12 +43,13 @@ const GameAFPage = (props) => {
       }
 
           {post.frontmatter.thumbnail && (
-            <div className="post-content-image-game">
+            <figure className="post-content-image-game">
               <GatsbyImage
                 image={getImage(post.frontmatter.featuredimage)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            </div>
+              <figcaption>Keyart by <strong>Piotr Krężelewski</strong></figcaption>
+            </figure>
           )} 
 
 
@@ -79,7 +80,7 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong>, began as a collaborat
 
 
 
-<figure className="post-content-image-game">
+<figure className="post-content-image-game game-image-text">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_scr001)}
                 className="kg-image"
@@ -96,7 +97,7 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong>, began as a collaborat
 </p>
 
 
-<figure className="post-content-image-game">
+<figure className="post-content-image-game game-image-text">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_scr002)}
                 className="kg-image"
@@ -106,7 +107,7 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong>, began as a collaborat
 
 
 
-<figure className="post-content-image-game">
+<figure className="post-content-image-game game-image-text">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_model004)}
                 className="kg-image"
@@ -116,7 +117,7 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong>, began as a collaborat
 
 
 
-<figure className="post-content-image-game">
+<figure className="post-content-image-game game-image-text">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_model003)}
                 className="kg-image"
@@ -126,13 +127,18 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong>, began as a collaborat
 
 
 
-<figure className="post-content-image-game">
+<figure className="post-content-image-game game-image-wide game-map-attached">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_concept004)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
             <figcaption>Concept art by the Afterfall team.</figcaption>
 </figure>
+
+<section className="game-band-white">
+  <h2>Concept arts</h2>
+  <p>bla bla bla</p>
+</section>
 
 
 <h2>Trailer </h2>

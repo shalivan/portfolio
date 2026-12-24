@@ -1,6 +1,5 @@
 import React from "react"
-import { graphql, Link, useStaticQuery, withPrefix } from "gatsby"
-import { profiles } from "../../siteConfig"
+import { graphql, useStaticQuery, withPrefix } from "gatsby"
 
 const softwareNames = {
   Soft_G: "Gaea",
@@ -123,20 +122,6 @@ export default function Bio({ standalone = false }) {
           </div>
         </div>
       </div>
-
-      {standalone && (
-        <div className="bio-copy bio-contact">
-          <h2>Contact</h2>
-          <p>
-            You can contact me on{" "}
-            <a href={profiles.LinkedIn}>LinkedIn</a>{" "}
-            and <a href={profiles.X}>X</a>.
-          </p>
-          <nav className="bio-links" aria-label="Page links">
-            <Link to="/">home</Link>
-          </nav>
-        </div>
-      )}
     </section>
   )
 }

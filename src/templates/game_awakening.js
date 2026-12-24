@@ -80,9 +80,17 @@ const GameAPage = (props) => {
 
 
 
-<figure className="post-content-image-game">
+<figure className="post-content-image-game game-image-text">
           <GatsbyImage
-                image={getImage(post.frontmatter.thumbnail_scr001)}
+                image={getImage(post.frontmatter.thumbnail)}
+                className="kg-image"
+                alt={post.frontmatter.title} />
+            <figcaption></figcaption>
+</figure>
+
+<figure className="post-content-image-game game-image-text">
+          <GatsbyImage
+                image={getImage(post.frontmatter.thumbnail_a_scr001)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
             <figcaption></figcaption>
@@ -207,12 +215,16 @@ export const GameAPageQuery = graphql`
 
           thumbnail {
             childImageSharp {
-              gatsbyImageData
-            
+              gatsbyImageData(layout: FULL_WIDTH)
             }
           }
 
 
+          thumbnail_a_scr001 {
+            childImageSharp {
+              gatsbyImageData(layout: FULL_WIDTH)
+            }
+          }
           thumbnail_scr001 {
             childImageSharp {
               gatsbyImageData

@@ -43,12 +43,13 @@ const GameECPage = (props) => {
       }
 
           {post.frontmatter.thumbnail && (
-            <div className="post-content-image-game">
+            <figure className="post-content-image-game">
               <GatsbyImage
                 image={getImage(post.frontmatter.featuredimage)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
-            </div>
+              <figcaption>Key screenshot by <strong>Adam Bryła</strong></figcaption>
+            </figure>
           )} 
 
 
@@ -83,13 +84,22 @@ Our <strong>team of eight</strong> developed The Vanishing of Ethan Carter in-ho
               
 
 </center>
-<figure className="post-content-image-game">
-          <GatsbyImage
-                image={getImage(post.frontmatter.thumbnail_scr002)}
-                className="kg-image"
-                alt={post.frontmatter.title} />
-            <figcaption></figcaption>
-</figure>
+<div className="game-image-pair game-image-wide">
+  <figure className="post-content-image-game">
+    <GatsbyImage
+      image={getImage(post.frontmatter.thumbnail_scr005)}
+      className="kg-image"
+      alt={post.frontmatter.title} />
+    <figcaption>Concept art by <strong>Bernard Kowalczuk</strong></figcaption>
+  </figure>
+  <figure className="post-content-image-game">
+    <GatsbyImage
+      image={getImage(post.frontmatter.thumbnail_concept01)}
+      className="kg-image"
+      alt={post.frontmatter.title} />
+    <figcaption>Concept art by <strong>Bernard Kowalczuk</strong></figcaption>
+  </figure>
+</div>
 
 <h2>Lore</h2>
 
@@ -97,12 +107,19 @@ Our <strong>team of eight</strong> developed The Vanishing of Ethan Carter in-ho
 You play the game as Paul Prospero, an occult-minded detective who receives a disturbing letter from Ethan Carter. Realizing the boy is in grave danger, Paul arrives at Ethan’s home of Red Creek Valley, where things turn out to be even worse than he imagined. Ethan has vanished in the wake of a brutal murder, which Paul quickly discerns might not be the only local murder worth looking into.
 </p>
 
-<figure className="post-content-image-game">
-          <GatsbyImage
-                image={getImage(post.frontmatter.thumbnail_scr003)}
-                className="kg-image"
-                alt={post.frontmatter.title} />
-            <figcaption></figcaption>
+<figure className="post-content-image-game game-image-text">
+  <GatsbyImage
+    image={getImage(post.frontmatter.thumbnail_scr002)}
+    className="kg-image"
+    alt={post.frontmatter.title} />
+  <figcaption>Screenshot by <strong>Andrzej Poznański</strong></figcaption>
+</figure>
+<figure className="post-content-image-game game-image-text">
+  <GatsbyImage
+    image={getImage(post.frontmatter.thumbnail_scr003)}
+    className="kg-image"
+    alt={post.frontmatter.title} />
+  <figcaption>Screenshot by <strong>Kamil Wojciekiewicz</strong></figcaption>
 </figure>
 
 <h2>Written About Us</h2>
@@ -136,13 +153,17 @@ You play the game as Paul Prospero, an occult-minded detective who receives a di
 
 
 
-<figure className="post-content-image-game">
-          <GatsbyImage
-                image={getImage(post.frontmatter.thumbnail_scr005)}
-                className="kg-image"
-                alt={post.frontmatter.title} />
-            <figcaption>Concept art by Bernard Kowalczuk</figcaption>
+<figure className="post-content-image-game game-image-wide game-map-attached">
+  <GatsbyImage
+    image={getImage(post.frontmatter.thumbnail_map)}
+    className="kg-image"
+    alt={post.frontmatter.title} />
 </figure>
+
+<section className="game-band-parchment">
+  <h2>World Building</h2>
+  <p>How we build world temp.</p>
+</section>
 
 {/* <hr />
 
@@ -301,6 +322,16 @@ export const GameECPageQuery = graphql`
           }
 
           thumbnail_scr005 {
+            childImageSharp {
+              gatsbyImageData
+            }
+          }
+          thumbnail_concept01 {
+            childImageSharp {
+              gatsbyImageData
+            }
+          }
+          thumbnail_map {
             childImageSharp {
               gatsbyImageData
             }

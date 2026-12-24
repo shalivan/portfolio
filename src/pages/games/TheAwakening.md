@@ -9,7 +9,8 @@ card:
   role: Visual Development
   studio: Concept Prototype
   year: "2019"
-featuredimage: /img/dev/covers/CoverA01_w.png
+featuredimage: /img/dev/HighresScreenshot00002.png
+thumbnail_a_scr001: /img/dev/games/A_scr_001.png
 thumbnail_scr001: /img/dev/games/A_scr_002.png
 thumbnail_scr002: /img/dev/games/A_scr_003.jpg
 thumbnail_scr003: /img/dev/games/A_scr_004.jpg

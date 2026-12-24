@@ -15,6 +15,8 @@ thumbnail_scr002: /img/dev/games/TVOEC_scr_002.jpg
 thumbnail_scr003: /img/dev/games/TVOEC_scr_003.jpg
 thumbnail_scr004: /img/dev/games/TVOEC_concept_001.jpg
 thumbnail_scr005: /img/dev/games/TVOEC_concept_002.jpg
+thumbnail_concept01: /img/dev/tvoec/tvoec_concept_01.png
+thumbnail_map: /img/pro/maps/map_51s _.jpg
 date: 2023-03-16T04:59:59.653Z
 title: The Vanishing of Ethan Carter
 number: 4
