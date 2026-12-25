@@ -53,6 +53,7 @@ const Layout = props => {
   const data = useLocation()
   const gallery = /\/(games|dev|pro|cam|typo|projects)\/?$/.test(data.pathname)
   const article = data.pathname.match(/\/(games|cam|dev|pro|typo|projects)\/[^/]+\/?$/)
+  const isSection = name => new RegExp(`/${name}(?:/|$)`).test(data.pathname)
   const { title, children } = props
   // const path = props&&props.location&&props.location
 
@@ -112,24 +113,24 @@ const Layout = props => {
                 </Link>
               </li>
               
-              <li className={`nav-home  ${data.pathname.includes('/dev') ? 'nav-current' : ""} `} role="menuitem">
+              <li className={`nav-home  ${isSection('dev') ? 'nav-current' : ""} `} role="menuitem">
                 <Link to={`/dev`}>games</Link>
               </li>
 
 
-              <li className={`nav-home  ${data.pathname.includes('/pro') ? 'nav-current' : ""} `} role="menuitem">
+              <li className={`nav-home  ${isSection('pro') ? 'nav-current' : ""} `} role="menuitem">
                 <Link to={`/pro`}>digital</Link>
               </li>
               
-              <li className={`nav-home  ${data.pathname.includes('/cam') ? 'nav-current' : ""} `} role="menuitem">
+              <li className={`nav-home  ${isSection('cam') ? 'nav-current' : ""} `} role="menuitem">
                 <Link to={`/cam`}>photo</Link>
               </li>
 
 
-              <li className={`nav-home  ${data.pathname.includes('/typo') ? 'nav-current' : ""} `} role="menuitem">
+              <li className={`nav-home  ${isSection('typo') ? 'nav-current' : ""} `} role="menuitem">
                 <Link to={`/typo`}>typo</Link>
               </li>
-              <li className={data.pathname.includes("/projects") ? "nav-home nav-current" : "nav-home"} role="menuitem">
+              <li className={isSection('projects') ? "nav-home nav-current" : "nav-home"} role="menuitem">
                 <Link to="/projects/">projects</Link>
               </li>
             </ul>
