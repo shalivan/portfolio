@@ -77,6 +77,9 @@ const GameAPage = (props) => {
     alt=""
     aria-hidden="true" />
   <div className="game-band-hero-content">
+    {post.frontmatter.coverLogo?.publicURL && (
+      <img src={post.frontmatter.coverLogo.publicURL} className="game-article-logo" alt={post.frontmatter.title} />
+    )}
     <p>
     "THE AWAKENING" is an unpublished conceptual experience that blends the aesthetics of live concerts, theater, and dreams. On this surreal first-person journey, you travel through immersive audiovisual landscapes. Your subconscious choices shape the environment and the music around you, guiding you through a world of light and sound.
     </p>
@@ -213,6 +216,9 @@ export const GameAPageQuery = graphql`
           title
           description
           seoDescription
+          coverLogo {
+            publicURL
+          }
 
 
           thumbnail {

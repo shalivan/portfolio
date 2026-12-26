@@ -70,6 +70,9 @@ const GameAFPage = (props) => {
 {/*   #######################################  POST CONTENT */}
 
 <div className="post-content article-copy game-afterfall">
+{post.frontmatter.coverLogo?.publicURL && (
+  <img src={post.frontmatter.coverLogo.publicURL} className="game-article-logo" alt={post.frontmatter.title} />
+)}
 
 
 <p>
@@ -196,6 +199,9 @@ export const GameAFPageQuery = graphql`
           title
           description
           seoDescription
+          coverLogo {
+            publicURL
+          }
 
 
           thumbnail {

@@ -70,6 +70,9 @@ const GameWFPage = (props) => {
 {/*   #######################################  POST CONTENT */}
 
 <div className="post-content article-copy game-witchfire">
+{post.frontmatter.coverLogo?.publicURL && (
+  <img src={post.frontmatter.coverLogo.publicURL} className="game-article-logo" alt={post.frontmatter.title} />
+)}
 <p>At <strong>The Game Awards 2017</strong>, we revealed Witchfire, our <strong>new IP</strong> and the second game from <strong>The Astronauts</strong>. We wanted to combine a mystical atmosphere with dynamic, fun gameplay. Our team of 12 launched Witchfire in Early Access in 2023. The game is now available on Steam and the Epic Games Store.
 </p>
   <center>
@@ -242,6 +245,9 @@ export const GameWFPageQuery = graphql`
           title
           description
           seoDescription
+          coverLogo {
+            publicURL
+          }
 
 
 

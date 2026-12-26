@@ -1024,6 +1024,26 @@ html.dark-mode .typo-logo {
   pointer-events: none;
 }
 
+.game-article-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(26rem, 60%);
+  max-height: 7.5rem;
+  object-fit: contain;
+  margin: 0 auto clamp(2rem, 3vw, 3.2rem);
+  border-radius: 0;
+  filter: invert(1);
+}
+
+html.dark-mode .game-article-logo {
+  filter: none;
+}
+
+.game-band-hero-content .game-article-logo {
+  filter: invert(1);
+}
+
 @media (hover: none) {
   .home-feed .post-card-cover.with-image .post-card-content {
     opacity: 1;

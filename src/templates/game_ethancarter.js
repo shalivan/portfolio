@@ -70,6 +70,9 @@ const GameECPage = (props) => {
 {/*   #######################################  POST CONTENT */}
 
 <div className="post-content article-copy game-ethancarter">
+{post.frontmatter.coverLogo?.publicURL && (
+  <img src={post.frontmatter.coverLogo.publicURL} className="game-article-logo" alt={post.frontmatter.title} />
+)}
 <p>
 Our <strong>team of eight</strong> developed The Vanishing of Ethan Carter in-house. It was <strong>the first IP from The Astronauts</strong>. We originally built the game in Unreal Engine 3 and later ported it to Unreal Engine 4 for PC, Xbox, PlayStation, and Nintendo Switch. The game’s dreamlike atmosphere and visuals draw you into Red Creek Valley, a magical place inspired by the Polish countryside. The game earned a <strong>Metascore of 83</strong>, and <strong>87% of 6,500 Steam reviews</strong> were positive. It sold <strong>over a million copies</strong>, received several prestigious award nominations, and won the <strong>BAFTA for Game Innovation</strong>. I share more about the development process in the blog posts below.
 </p>
@@ -283,6 +286,9 @@ export const GameECPageQuery = graphql`
           title
           description
           seoDescription
+          coverLogo {
+            publicURL
+          }
 
 
           thumbnail {
