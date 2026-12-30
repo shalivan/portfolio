@@ -1429,6 +1429,46 @@ html:has(.photo-viewer) {
   margin-bottom: 0;
 }
 
+.afterfall-hussar {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100cqi;
+  aspect-ratio: 1.65;
+  /* Crop the 61 transparent rows below the figure in the 2112px source. */
+  background: left top / auto 103.1% no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 5%;
+}
+
+.afterfall-hussar img {
+  width: 36%;
+  height: auto;
+}
+
+.article-copy .afterfall-hussar + .game-map-attached {
+  margin-top: 0;
+}
+
+.game-stores {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.game-stores img {
+  display: block;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 0;
+}
+
+html:not(.dark-mode) :is(.game-stores, .bio-software) img {
+  filter: invert(1);
+}
+
 .article-copy :is(.game-band-parchment, .game-band-white, .game-band-cream, .game-band-sand, .game-band-blue) {
   position: relative;
   width: 100cqi;
@@ -1725,17 +1765,18 @@ html.dark-mode .post-content-game > .article-copy {
 .bio-panel {
   margin-bottom: 1rem;
   padding: var(--article-gap) 0;
-  background: #131416;
-  color: #ebedef;
-  --color-base: #ebedef;
+  background: #ebedef;
+  color: #131416;
+  --color-base: #131416;
   border-radius: var(--image-radius);
   overflow: hidden;
   line-height: 1.5;
 }
 
-.bio-contact {
-  width: min(var(--article-width), 100% - 4rem);
-  margin-inline: auto;
+html.dark-mode .bio-panel {
+  background: #131416;
+  color: #ebedef;
+  --color-base: #ebedef;
 }
 
 .bio-grid {
@@ -1772,7 +1813,7 @@ html.dark-mode .post-content-game > .article-copy {
   border-radius: 0;
 }
 .bio-section a:not(.post-card-link), .bio-copy :is(h2,h3,strong) { color: inherit; }
-.bio-contact { margin-top: var(--article-gap); }
+.bio-contact { grid-column: 1 / -1; }
 
 
 @media (max-width: 760px) {
@@ -1857,11 +1898,20 @@ html.dark-mode .post-content-game > .article-copy {
 }
 
 .bio-links {
-  margin-top: 2rem;
   display: flex;
+  justify-content: center;
+  font-family: var(--font-sans-serif);
+  font-weight: 600;
   gap: 2rem;
   font-size: 1.6rem;
 }
+
+.bio-contact .bio-links a {
+  text-decoration: none;
+  opacity: 0.65;
+}
+
+.bio-contact .bio-links a:hover { opacity: 1; }
 
 .contact-form {
   max-width: 720px;
@@ -1905,6 +1955,10 @@ html.dark-mode .post-content-game > .article-copy {
   transform: translateX(calc(50vw - 50%));
 }
 
+
+.post-content-image.gallery-cover {
+  margin-top: 0;
+}
 
 .article-copy .post-content-image-game {
   margin: var(--article-gap) 0;

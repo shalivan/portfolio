@@ -19,7 +19,7 @@ thumbnail_poster: /img/dev/games/WF_posters.jpg
 thumbnail_keyart_sketch: /img/dev/wf/wf_gameplay_02.png
 date: 2024-03-06T05:10:14.676Z
 title: Witchfire
-description: "2024 – A dark fantasy FPS with guns"
+description: "2024 – A dark fantasy first-person shooter"
 seoDescription: "Explore the art direction of Witchfire, a dark fantasy shooter by The Astronauts, with screenshots, key art sketches and notes by Adam Bryła."
 number: 3
 pagetype:

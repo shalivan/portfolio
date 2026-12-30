@@ -1,4 +1,5 @@
 import React from "react"
+import { profiles } from "../../siteConfig"
 import { graphql, useStaticQuery, withPrefix } from "gatsby"
 
 const softwareNames = {
@@ -6,21 +7,27 @@ const softwareNames = {
   Soft_H: "Houdini",
   Soft_IM: "InstaMAT",
   Soft_S: "Substance",
+  Soft_ST: "SpeedTree",
   Soft_U: "Unreal Engine 4",
   Soft_Z: "ZBrush",
 }
 
-export default function Bio({ standalone = false }) {
+export default function Bio() {
   const { software } = useStaticQuery(graphql`
     query BioSoftware {
       software: allFile(
-        filter: { sourceInstanceName: { eq: "uploads" }, relativeDirectory: { eq: "pro" }, name: { regex: "/^Soft_/" }, extension: { eq: "png" } }
+        filter: { sourceInstanceName: { eq: "uploads" }, relativeDirectory: { eq: "pro" }, name: { regex: "/^Soft_/" }, extension: { in: ["png", "svg"] } }
         sort: { name: ASC }
       ) {
-        nodes { name relativePath }
+        nodes { name relativePath extension }
       }
     }
   `)
+
+  const icons = new Map()
+  for (const file of software.nodes) {
+    if (file.extension === "svg" || !icons.has(file.name)) icons.set(file.name, file)
+  }
 
   return (
     <section id="bio" className="bio-section" aria-label="Bio">
@@ -113,12 +120,21 @@ export default function Bio({ standalone = false }) {
           <div className="bio-copy bio-tools">
             <h2>Software</h2>
             <div className="bio-software">
-              {software.nodes.map(({ name, relativePath }) => (
+              {Array.from(icons.values()).map(({ name, relativePath }) => (
                 <img key={name} src={withPrefix("/img/" + relativePath)}
                   alt={softwareNames[name] || name.slice(5).replace(/_/g, " ")} loading="lazy" />
               ))}
             </div>
 
+          </div>
+          <hr />
+          <div className="bio-copy bio-contact">
+            <h2>Contact</h2>
+            <nav className="bio-links" aria-label="Contact">
+              {Object.entries(profiles).map(([name, url]) => (
+                <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name}</a>
+              ))}
+            </nav>
           </div>
         </div>
       </div>

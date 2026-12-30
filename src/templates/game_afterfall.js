@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { graphql } from "gatsby";
+import { graphql, withPrefix } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import Layout from "../components/layout"
 import Seo from "../components/seo"
@@ -130,6 +130,9 @@ Afterfall, formerly known as <strong>Bourgeoisie</strong>, began as a collaborat
 
 
 
+<div className="afterfall-hussar" style={{ backgroundImage: "url(" + withPrefix("/img/dev/afterfall/afterfal_husarz_001.webp") + ")" }}>
+  <img src={withPrefix("/img/dev/afterfall/BsNgY.jpg")} alt="Afterfall character model from three angles" loading="lazy" width="1500" height="754" />
+</div>
 <figure className="post-content-image-game game-image-wide game-map-attached">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_concept004)}

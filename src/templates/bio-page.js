@@ -15,7 +15,7 @@ export default function BioPage({ data }) {
         description={frontmatter.description || ""}
         image={frontmatter.thumbnail.childImageSharp.fluid.src}
       />
-      <Bio standalone />
+      <Bio />
     </Layout>
   )
 }

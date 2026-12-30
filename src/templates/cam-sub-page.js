@@ -1,6 +1,7 @@
 import React from "react"
 import { graphql } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
+import GalleryHeader from "../components/galleryHeader"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 
@@ -13,7 +14,7 @@ const BlogPostTemplate = (props) => {
 <Seo
   title={post.frontmatter.title}
   description={post.frontmatter.description || post.excerpt}
-  image={post.frontmatter.thumbnails?.[0]?.image?.childImageSharp?.gatsbyImageData?.images.fallback.src}
+  image={post.frontmatter.thumbnail?.childImageSharp?.gatsbyImageData?.images.fallback.src}
 />
 {/* #######################################  headerb  post-content-cam << ustawienia szerokosci  w #screen.css  */}
 
@@ -24,40 +25,8 @@ const BlogPostTemplate = (props) => {
         className={`post-content-cam ${post.frontmatter.thumbnail || `no-image`}`}
       >
 
-  <header className="post-content-header">
-  <h1 className="post-content-title">{post.frontmatter.title}</h1>
-  </header>
-
-        {post.frontmatter.description && (
-          <p className="post-content-excerpt">{post.frontmatter.description}</p>
-
-
-
-
-
-
-
-
-
-
-
-          
-        )}
-{/*   #######################################  thumbnail removed */}
-{/*        {post.frontmatter.thumbnail && (
-          <div className="post-content-image">
-            <GatsbyImage
-              image={getImage(post.frontmatter.thumbnail)}
-              className="kg-image"
-              alt={post.frontmatter.title} />
-          </div>
-        )} 
-*/}
-
-
-
-
-{post.frontmatter.thumbnails && post.frontmatter.thumbnails.map((thumbnail, index) => (
+        <GalleryHeader post={post} />
+{post.frontmatter.thumbnails?.filter(({ image }) => image.id !== post.frontmatter.thumbnail?.id).map((thumbnail, index) => (
   <div key={index} className="post-content-image">
     <GatsbyImage
       image={getImage(thumbnail.image)}
@@ -103,8 +72,13 @@ query BlogPostBySlug($slug: String!) {
       title
       date(formatString: "MMMM DD, YYYY")
       description
+      thumbnail {
+        id
+        childImageSharp { gatsbyImageData(layout: FULL_WIDTH) }
+      }
       thumbnails {
         image {
+          id
           childImageSharp {
             gatsbyImageData(layout: FULL_WIDTH)
           }
