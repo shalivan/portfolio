@@ -16,6 +16,7 @@ thumbnail_scr002: /img/dev/games/WF_scr_002.jpg
 thumbnail_scr003: /img/dev/wf/wf_gameplay_01.png
 thumbnail_scr004: /img/dev/games/WF_scr_004.jpg
 thumbnail_poster: /img/dev/games/WF_posters.jpg
+spaces_landscape: /img/dev/wf/wf_enviro_02.jpg
 thumbnail_keyart_sketch: /img/dev/wf/wf_gameplay_02.png
 date: 2024-03-06T05:10:14.676Z
 title: Witchfire

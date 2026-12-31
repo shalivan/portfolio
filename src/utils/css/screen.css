@@ -1551,6 +1551,27 @@ html:not(.dark-mode) :is(.game-stores, .bio-software) img {
   align-items: start;
 }
 
+.article-copy .witchfire-spaces {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  margin-bottom: 1.25em;
+}
+
+.article-copy .witchfire-subtitle {
+  margin: 0 0 0.5em;
+  font-size: clamp(2.2rem, 2vw, 2.6rem);
+}
+
+.article-copy .witchfire-spaces p {
+  margin: 0;
+}
+
+.article-copy .witchfire-spaces > figure {
+  width: 100%;
+  left: auto;
+  transform: none;
+}
+
 .article-copy .game-band-split-text > h2:first-child {
   margin-top: 0;
 }

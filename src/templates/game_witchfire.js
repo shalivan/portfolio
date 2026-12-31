@@ -73,9 +73,8 @@ const GameWFPage = (props) => {
 {post.frontmatter.coverLogo?.publicURL && (
   <img src={post.frontmatter.coverLogo.publicURL} className="game-article-logo" alt={post.frontmatter.title} />
 )}
-<p>We first revealed Witchfire, our studio’s second game and an entirely new IP, with a bait-and-switch trailer at The Game Awards 2017. The game blends dark fantasy with visceral, fast-paced gunplay.</p>
-<p>Developed by a core team of just 12, Witchfire entered Early Access in 2023. Our return to The Game Awards in 2026 marked another milestone, with a cinematic trailer that offered a deeper glimpse into its mysterious world and announced the full release for February 2027.</p>
-<p>Now available on Steam and the Epic Games Store.</p>
+<p>We first revealed Witchfire, our studio’s second game and an entirely <strong>new IP</strong>, with a bait-and-switch trailer at <strong>The Game Awards 2017</strong>. The game blends dark fantasy with visceral, fast-paced gunplay.</p>
+<p>Developed by a core team of just 12, Witchfire entered Early Access in 2023. Our return to <strong>The Game Awards 2026</strong> marked another milestone, with a cinematic trailer that offered a deeper glimpse into its mysterious world and announced the full release for February 2027.</p>
   <div className="game-stores">
              <a href="https://store.steampowered.com/app/3156770/Witchfire/" target="_blank" rel="noopener noreferrer" >
               <img src={withPrefix("/img/pro/Store_S.svg")} alt="Steam" />
@@ -100,40 +99,41 @@ const GameWFPage = (props) => {
                 alt={post.frontmatter.title} />
             <figcaption>Screenshot by <strong>Michał Raczyński</strong></figcaption>
   </figure>
-<h2>Spaces</h2>
-<p>Rooted in the traditions of classical painting, we pursued a form of painterly realism that would ground the player in a tangible, believable world.</p>
-<p>Major influences shaped our visual language — the grandeur of 19th-century Hudson River School landscapes and the dramatic, emotionally charged use of light in Baroque painting.</p>
-<p>Our environments serve as theatrical backdrops, their dark, restrained tonality allowing the spectacle of combat to take centre stage while remaining an integral part of the same visual composition.</p>
-<p>A landscape to contemplate, a stage to inhabit.</p>
-<h2>Articles </h2>
-  <div className="project-notes">
-  I wrote this article for The Astronauts’ blog during the development of Witchfire.
-  <ul>
-    <li><a href="https://www.theastronauts.com/2019/03/art-direction-wallpapers/" target="_blank" rel="noopener noreferrer"> <strong>Art Direction Note</strong> – I discuss the influences and choices that shaped our art direction.</a></li>
-  </ul>
-</div>
+<h2>Visual language</h2>
+<p>Rooted in the traditions of classical painting, we pursued a form of <strong>painterly realism</strong> that would ground the player in a tangible, believable world and lend the same sense of authenticity to its supernatural elements.</p>
+<p>Major influences shaped our visual language.</p>
+<ul>
+  <li>The Romantic notion of the sublime — the capacity of a landscape to <strong>evoke beauty, awe and unease</strong> in equal measure. The Hudson River School exemplifies this idea, as I briefly discussed in <a href="https://www.theastronauts.com/2019/03/art-direction-wallpapers/" target="_blank" rel="noopener noreferrer"><em>2019 – Art Direction in Witchfire</em></a> on The Astronauts’ blog. As development progressed, our understanding of the sublime deepened and we found more concrete ways to evoke it in the game.</li>
+  <li>From Baroque painting, we borrowed the theatrical use of chiaroscuro, employing light and shadow to direct the eye and <strong>heighten the emotional intensity of a space.</strong></li>
+</ul>
 
-<figure className="post-content-image-game game-image-text">
+<h2>Space</h2>
+<p>Resolve the gameplay loop into a spatial and temporal structure that gives the game its rhythm and shapes the emotional arc of the journey.</p>
+<h3 className="witchfire-subtitle">Combat</h3>
+<div className="game-band-split witchfire-spaces">
+  <p>To establish a clear visual hierarchy, we treat our environments as <strong>theatrical backdrops</strong>. Their dark, restrained tones let the <strong>spectacle of combat</strong> take centre stage. Even the lighting shifts as the danger intensifies.</p>
+  <figure className="post-content-image-game game-band-image">
           <GatsbyImage
                 image={getImage(post.frontmatter.thumbnail_keyart_sketch)}
                 className="kg-image"
                 alt={post.frontmatter.title} />
             <figcaption>Screenshot by <strong>Misha Kovyatkin</strong></figcaption>
 </figure>
-
-
-
-<h2>Awards </h2>
-<p>
-Witchfire received award nominations while in Early Access.
-</p>
-<div className="project-notes">
-  Nominee
-  <ul>
-    <li><strong>Best Game Design</strong> at Digital Dragons</li>
-    <li><strong>Best Game Art</strong> at Digital Dragons</li>
-  </ul>
 </div>
+<p>Once the dust of battle settles, the surroundings come back into focus.</p>
+<h3 className="witchfire-subtitle">Exploration</h3>
+<div className="game-band-split witchfire-spaces">
+  <p>We wanted these slower-paced moments to carry an emotional weight of their own, <strong>sustaining the illusion of a world</strong> that extends beyond the immediate demands of combat. In each location, we interwove hidden paths that spark curiosity with grand vistas.</p>
+  <figure className="post-content-image-game game-band-image">
+    <GatsbyImage image={getImage(post.frontmatter.spaces_landscape)}
+      className="kg-image" alt="Witchfire landscape" />
+  </figure>
+</div>
+
+<h2>Environment</h2>
+<p>We grounded our world in the landscapes and climate of Europe and the material culture of the Middle Ages, exploring how that world might have evolved along an alternative historical timeline.</p>
+<p>Photogrammetry helped us capture the subtleties of the natural world while providing a consistent frame of reference against which we could measure and refine our more fantastical creations, lending them the same sense of physical authenticity.</p>
+<p>Despite the small size of our team, we chose to handcraft every area, giving each a distinct identity and a strong sense of place.</p>
 
       {/* <hr />
       <figure className="post-content-image-game">
@@ -298,6 +298,7 @@ export const GameWFPageQuery = graphql`
               gatsbyImageData
             }
           }
+          spaces_landscape { childImageSharp { gatsbyImageData } }
           thumbnail_keyart_sketch {
             childImageSharp {
               gatsbyImageData
